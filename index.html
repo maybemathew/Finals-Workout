@@ -1,0 +1,3934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>OPERATOR HUB // THE FINALS</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0f'/%3E%3Cpath d='M14 16h36v8H24v8h20v8H24v12H14z' fill='%23ff2e38'/%3E%3C/svg%3E">
+
+<style>
+:root {
+  --bg: #0b0c0f;
+  --panel: #13151b;
+  --panel-alt: #191c24;
+  --border: #2a2e39;
+  --accent: #ff2e38;
+  --accent-dark: #b31921;
+  --accent-glow: rgba(255, 46, 56, 0.25);
+  --text: #f3f4f6;
+  --muted: #949ba8;
+  --green: #38e08c;
+  --amber: #ffb84d;
+  --cyan: #38bdf8;
+  --purple: #a78bfa;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 85% 0%, var(--accent-glow), transparent 44%), var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 10px 16px;
+  gap: 10px;
+}
+
+/* TOP NAV BAR */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 14px;
+  flex-shrink: 0;
+}
+.brand-wrap { display: flex; align-items: center; gap: 10px; }
+.brand { font-weight: 900; font-size: 15px; letter-spacing: 1.6px; text-transform: uppercase; }
+.brand span { color: var(--accent); }
+.badge {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 99px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+.badge.accent {
+  background: rgba(255, 46, 56, 0.14);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+nav { display: flex; gap: 6px; }
+.nav-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.nav-btn:hover { color: var(--text); background: var(--panel-alt); }
+.nav-btn.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+.sys-actions { display: flex; gap: 6px; align-items: center; }
+
+/* BUTTONS */
+button {
+  background: var(--panel-alt);
+  border: 1px solid #383e4d;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+button:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 14px var(--accent-glow);
+}
+button.primary:hover:not(:disabled) { filter: brightness(1.12); }
+button.success {
+  background: rgba(56, 224, 140, 0.16);
+  border-color: var(--green);
+  color: var(--green);
+}
+button.ghost { background: transparent; border-color: var(--border); color: var(--muted); }
+button.ghost:hover { color: var(--text); border-color: #555c6e; }
+
+/* MAIN VIEWPORT */
+main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.screen {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 10px;
+}
+.screen.active { display: flex; }
+
+/* GRID & PANELS */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+}
+.panel {
+  background: linear-gradient(160deg, var(--panel-alt), var(--panel));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.c3 { grid-column: span 3; }
+.c4 { grid-column: span 4; }
+.c5 { grid-column: span 5; }
+.c6 { grid-column: span 6; }
+.c7 { grid-column: span 7; }
+.c8 { grid-column: span 8; }
+.c12 { grid-column: span 12; }
+
+.kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.panel-title {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.panel-title span.num { color: var(--accent); margin-right: 6px; }
+.sub-val { font-size: 11px; color: var(--muted); }
+
+/* ==========================================================================
+   SCREEN 0: GLOBAL HUB / GAME LAUNCHER
+   ========================================================================== */
+.global-rank-banner {
+  background: linear-gradient(115deg, rgba(255,46,56,0.16), var(--panel-alt) 55%, var(--panel));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px 14px 12px;
+  display: grid;
+  grid-template-columns: 1.55fr 0.95fr 0.95fr 1.05fr;
+  gap: 12px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.rank-banner-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding-left: 0;
+}
+.rank-banner-left .bar-bg {
+  width: 100%;
+  margin: 6px 0 4px 0;
+}
+.rank-circuit-pill {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  margin-bottom: 4px;
+}
+.bar-bg { height: 9px; background: #262a35; border-radius: 99px; overflow: hidden; margin: 7px 0 4px; width: 100%; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-dark), var(--accent)); width: 0%; transition: width 0.25s; }
+.free-pass-box {
+  background: #0e1015;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+.free-pass-box.active-pass {
+  border-color: var(--green);
+  background: linear-gradient(145deg, rgba(56, 224, 140, 0.12), #0e1015);
+}
+
+/* GAME LAUNCHER WIDGET CARDS (COMPACT ORIGINAL STYLING) */
+.game-launcher-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-content: start;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.game-widget-btn {
+  background: linear-gradient(160deg, var(--panel-alt), var(--panel));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: inherit;
+  font-weight: 400;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+}
+.game-widget-btn:hover {
+  border-color: var(--w-color, var(--accent));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transform: translateY(-2px);
+}
+.game-widget-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.game-widget-title {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+.game-widget-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.game-widget-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+  background: #0e1015;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 10px;
+}
+.gw-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.gw-stat-label {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--muted);
+}
+.gw-stat-val {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--text);
+}
+.game-widget-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+/* HERO CTA BANNER */
+.hero-bar {
+  background: linear-gradient(90deg, var(--accent-glow), rgba(25,28,36,0.95));
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.hero-btn {
+  padding: 9px 20px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+}
+
+/* DASHBOARD: balanced metric tiles and the XC rotation reference strip */
+.dashboard-grid {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+.dashboard-grid > .panel {
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  gap: 5px;
+}
+.dashboard-grid > .panel .panel-title {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.dashboard-grid > .panel .bar-bg {
+  width: 100%;
+}
+.dashboard-grid > .panel > div {
+  max-width: 100%;
+}
+.xc-pattern-panel {
+  flex-shrink: 0;
+  padding: 10px 14px;
+}
+.xc-pattern-panel .panel-title {
+  margin-bottom: 8px;
+}
+.xc-pattern-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.xc-pattern-step {
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: #0e1015;
+  border-radius: 8px;
+  padding: 7px 6px;
+  text-align: center;
+}
+.xc-pattern-step.current {
+  border-color: var(--cyan);
+  background: linear-gradient(145deg, rgba(56,189,248,.14), #0e1015);
+  box-shadow: inset 0 0 0 1px rgba(56,189,248,.12);
+}
+.xc-pattern-step strong {
+  display: block;
+  font-size: 11px;
+  letter-spacing: .5px;
+}
+.xc-pattern-step span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 2px;
+}
+@media (max-width: 900px) {
+  .app-shell { padding: 8px; }
+  header { flex-wrap: wrap; gap: 8px; }
+  .dashboard-grid { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .xc-pattern-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ==========================================================================
+   SCREEN 2: RECORD & CONTRACTS
+   ========================================================================== */
+.top-form-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+}
+.field select, .field input[type="number"] {
+  background: #0d0f13;
+  border: 1px solid #353b4a;
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  width: 100%;
+}
+.field select:focus, .field input:focus { outline: none; border-color: var(--accent); }
+
+.stat-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+}
+.stat-box {
+  background: #0e1015;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+.stat-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.stat-box-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.stat-box-avg {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cyan);
+}
+.stepper-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.step-btn {
+  background: #1b1f29;
+  border: 1px solid #383e4d;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 6px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.step-btn:hover { background: var(--accent); border-color: var(--accent); }
+.stepper-input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  background: #090b0e;
+  border: 1px solid #353b4a;
+  color: #fff;
+  border-radius: 7px;
+  font-size: 17px;
+  font-weight: 900;
+  text-align: center;
+}
+.stepper-input:focus { outline: none; border-color: var(--accent); }
+
+/* CONTRACTS & ACHIEVEMENTS LIST */
+.contract-card {
+  background: #0e1015;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.contract-card.done {
+  border-color: rgba(56, 224, 140, 0.45);
+  background: linear-gradient(145deg, rgba(56,224,140,0.08), #0e1015);
+}
+
+/* WORKOUT LIST */
+.workout-ledger-layout { display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:12px; flex:1; min-height:0; }
+.ex-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(112px, 1fr));
+  gap: 12px;
+  min-height: 0;
+  align-content:stretch;
+}
+.completion-log { background:#0e1015; border:1px solid var(--border); border-radius:9px; padding:10px; display:flex; flex-direction:column; min-height:0; }
+.completion-log-list { overflow-y:auto; display:flex; flex-direction:column; gap:6px; min-height:0; }
+.completion-entry { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 8px; border-radius:6px; background:#171a22; border:1px solid #292e39; font-size:11px; font-weight:800; }
+.completion-entry small { color:var(--muted); font-weight:600; }
+.debt-summary-trigger { cursor:pointer; text-align:left; color:var(--text); width:100%; font:inherit; }
+.debt-summary-trigger:hover { border-color:var(--accent); }
+.debt-summary-trigger .kicker, .debt-summary-trigger .sub-val { text-transform:none; }
+.rank-celebration { width:min(680px,94vw); text-align:center; position:relative; overflow:hidden; background:radial-gradient(circle at 50% 0%,rgba(255,184,77,.2),transparent 55%),var(--panel); border-color:rgba(255,184,77,.65); }
+.rank-celebration h2 { font-size:clamp(26px,5vw,44px); margin:4px 0; color:#ffd166; text-shadow:0 0 22px rgba(255,190,70,.4); }
+.rank-celebration .rank-new-title { font-size:20px; font-weight:950; letter-spacing:1px; }
+.firework-field { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.firework { position:absolute; left:var(--x); top:var(--y); width:5px; height:5px; border-radius:50%; background:hsl(var(--hue),100%,65%); box-shadow:0 0 12px 3px hsl(var(--hue),100%,60%); animation:firework-burst 1.45s ease-out var(--delay) infinite; opacity:0; }
+@keyframes firework-burst { 0%{transform:scale(.2);opacity:0} 15%{opacity:1} 75%{transform:scale(2.2);opacity:.9} 100%{transform:scale(.2) translateY(-34px);opacity:0} }
+@media (max-width: 1000px) { .workout-ledger-layout { grid-template-columns:1fr; } .completion-log { max-height:260px; } }
+@media (max-width: 720px) { .ex-grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:none; } }
+.ex-card {
+  background: #0f1116;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px 14px;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ex-card.xc-highlight {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: linear-gradient(145deg, rgba(56,189,248,0.08), #0f1116);
+}
+.ex-top { display: flex; justify-content: space-between; align-items: center; }
+.ex-name { font-weight: 850; font-size: 14px; }
+.ex-debt { font-weight: 900; font-size: 15px; color: var(--accent); }
+.ex-debt.clear { color: var(--green); }
+.ex-controls { display: flex; gap: 4px; margin-top: 6px; align-items: center; }
+.ex-controls input {
+  width: 76px;
+  height: 32px;
+  background: #171a22;
+  border: 1px solid #383e4d;
+  color: #fff;
+  padding: 4px 6px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.ex-controls button { padding: 7px 11px; font-size: 10px; }
+
+/* TIMER */
+.timer-display {
+  font-size: 36px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1.5px;
+  margin: 2px 0;
+}
+.record-timer-panel {
+  background: linear-gradient(120deg, rgba(56,189,248,0.09), var(--panel) 60%);
+  border: 1px solid rgba(56,189,248,0.35);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: minmax(220px, 1.15fr) minmax(180px, 1fr) minmax(210px, 1fr);
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.record-timer-main { display:flex; flex-direction:column; gap:3px; }
+.record-timer-main .timer-display { font-size:32px; margin:0; }
+.record-timer-controls { display:flex; flex-wrap:wrap; gap:6px; }
+.record-timer-stat { background:#0e1015; border:1px solid var(--border); border-radius:8px; padding:8px 10px; min-width:0; }
+.record-timer-stat strong { display:block; font-size:17px; font-weight:900; margin-top:2px; }
+@media (max-width: 900px) {
+  .record-timer-panel { grid-template-columns:1fr; gap:8px; }
+  .record-timer-main { flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+}
+
+/* SUB-TABS & HISTORY TABLE */
+.sub-tabs { display: flex; gap: 6px; }
+.sub-tab-btn {
+  background: #0e1015;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.sub-tab-btn.active {
+  background: var(--accent-glow);
+  border-color: var(--accent);
+  color: #fff;
+}
+.table-wrap {
+  flex: 1;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #0e1015;
+}
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #222630; }
+th {
+  position: sticky;
+  top: 0;
+  background: #161922;
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  z-index: 1;
+}
+.tag-win { color: var(--green); font-weight: 800; }
+.tag-loss { color: var(--accent); font-weight: 800; }
+.tag-draw { color: var(--amber); font-weight: 800; }
+
+/* IOS-WIDGET STYLE 3-MONTH EXERCISE CARDS GRID (3x3) */
+.chart-legend {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 5px;
+}
+.widget-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 10px;
+}
+.ex-widget {
+  background: #0e1015;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.widget-title {
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+.widget-total {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.widget-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  padding-top: 6px;
+}
+.w-bar-col {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 3px;
+}
+.w-bar-num {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text);
+}
+.w-bar-track {
+  width: 100%;
+  max-width: 34px;
+  flex: 1;
+  background: rgba(255,255,255,0.04);
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.w-bar-fill {
+  width: 100%;
+  border-radius: 6px;
+  transition: height 0.3s ease;
+}
+.w-bar-month {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* MODAL */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: min(760px, 94vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
+}
+.modal-body { overflow-y: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-right: 4px; }
+
+/* RANK INSPECTOR MODAL STYLES */
+.rank-modal {
+  width: min(1340px, 96vw);
+  height: 92vh;
+  max-height: 92vh;
+  padding: 20px 24px;
+  gap: 14px;
+}
+.rank-showcase {
+  background: linear-gradient(135deg, rgba(255, 46, 56, 0.14), #0e1015 65%);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rank-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.rank-stat-box {
+  background: #0e1015;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.rank-roadmap-list {
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding-right: 4px;
+  flex: 1;
+  min-height: 0;
+}
+.div-card {
+  background: #0e1015;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.div-card.current {
+  border-color: var(--accent);
+  background: linear-gradient(145deg, rgba(255, 46, 56, 0.1), #0e1015);
+}
+.div-card.unlocked {
+  border-color: rgba(56, 224, 140, 0.4);
+}
+.tier-pills-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 3px;
+}
+.tier-mini-pill {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 4px;
+  border-radius: 6px;
+  background: #161922;
+  border: 1px solid #262a35;
+  color: var(--muted);
+}
+.tier-mini-pill.done {
+  background: rgba(56, 224, 140, 0.14);
+  border-color: rgba(56, 224, 140, 0.45);
+  color: var(--green);
+}
+.tier-mini-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 14px;
+  right: 16px;
+  background: #1a1e28;
+  border-left: 3px solid var(--green);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 60;
+}
+.toast.show { opacity: 1; }
+
+.achievement-gallery-wrap{flex:1;min-height:0;overflow-y:auto;border:1px solid var(--border);border-radius:10px;background:#0e1015;padding:12px}
+.achievement-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.achievement-tile{min-height:112px;background:linear-gradient(155deg,#1a1e28,#101218);border:1px solid #343a48;border-radius:9px;padding:10px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;cursor:pointer;text-transform:none;letter-spacing:normal}
+.achievement-tile:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.achievement-tile.unlocked{border-color:rgba(56,224,140,.7);background:linear-gradient(155deg,rgba(56,224,140,.14),#101218)}
+.achievement-tile .ach-icon{font-size:25px;filter:grayscale(1);opacity:.55}
+.achievement-tile.unlocked .ach-icon{filter:none;opacity:1}
+.achievement-tile .ach-name{font-size:10px;font-weight:900;line-height:1.2;color:var(--text)}
+.achievement-tile .ach-state{font-size:9px;color:var(--muted);font-weight:800}
+.achievement-tile.unlocked .ach-state{color:var(--green)}
+@media(max-width:1050px){.achievement-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.achievement-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+
+/* iPhone / touch layout */
+@media (max-width: 700px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { padding: 10px 10px calc(82px + env(safe-area-inset-bottom)); }
+  .app-shell { gap: 10px; }
+  header { position: relative; flex-wrap: wrap; gap: 8px; padding: 9px 10px; }
+  .brand-wrap { width: 100%; justify-content: space-between; gap: 6px; }
+  .brand { font-size: 13px; letter-spacing: 1px; }
+  #headerRankBadge { font-size: 8px; }
+  #mainNav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+    display: flex; flex-wrap: nowrap; justify-content: space-around; gap: 2px;
+    padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+    background: rgba(13,15,20,.97); border-top: 1px solid var(--border);
+    box-shadow: 0 -8px 24px rgba(0,0,0,.35); backdrop-filter: blur(12px);
+  }
+  #mainNav .nav-btn { flex: 1 1 0; min-width: 0; padding: 10px 2px; font-size: 8px; letter-spacing: 0; line-height: 1.15; border-radius: 7px; white-space: normal; }
+  .sys-actions { width: 100%; justify-content: flex-end; flex-wrap: nowrap; overflow-x: auto; }
+  .sys-actions button { flex: 0 0 auto; padding: 8px 9px; font-size: 9px; }
+  .panel { min-width: 0; }
+  input, select, textarea { font-size: 16px !important; }
+  button { touch-action: manipulation; min-height: 36px; }
+  .game-widget-btn { min-width: 0; }
+}
+
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- HEADER -->
+  <header>
+    <div class="brand-wrap">
+      <div class="brand" id="headerBrandTitle">OPERATOR HUB <span>//</span> THE FINALS</div>
+      <button type="button" class="badge accent" id="headerRankBadge" style="cursor:pointer" title="Click to inspect Rank &amp; Tier details">ROOKIE CONTESTANT 1 • 0 XP</button>
+    </div>
+    <nav id="mainNav">
+      <button class="nav-btn active" data-screen="launcher">THE FINALS Hub</button>
+      <button class="nav-btn" data-screen="globalxp">Global XP</button>
+      <button class="nav-btn" data-screen="home">Dashboard</button>
+      <button class="nav-btn" data-screen="record">Record</button>
+      <button class="nav-btn" data-screen="contracts">Contracts / Achievements</button>
+      <button class="nav-btn" data-screen="workout">Workout</button>
+      <button class="nav-btn" data-screen="history">History</button>
+    </nav>
+    <div class="sys-actions">
+      <button class="ghost" id="btnRules">Rules / Config</button>
+      <button class="ghost" id="btnExport">Export</button>
+      <button class="ghost" id="btnImport">Import</button>
+      <input type="file" id="importFile" accept=".json" style="display:none">
+      <button class="ghost" id="btnReset" style="color:#ff7a80">Reset</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         SCREEN 0: GAME LAUNCHER HOME SCREEN (THE FINALS ACTIVE)
+         ====================================================================== -->
+    <section id="screen-launcher" class="screen active">
+      <div class="global-rank-banner">
+        <div class="rank-banner-left">
+          <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;margin-bottom:4px">
+            <span class="rank-circuit-pill" id="globalCircuitLabel" style="color:var(--accent);margin-bottom:0">TIER 1 // MULTIVERSE INITIATE</span>
+            <button type="button" class="ghost" style="padding:3px 9px;font-size:10px" onclick="openRankModal('career')">Rank Details &amp; Ladder &rarr;</button>
+            <button type="button" class="ghost" style="padding:3px 9px;font-size:10px" onclick="switchScreen('globalxp')">Achievements ↗</button>
+          </div>
+          <div style="font-size:26px;font-weight:900;letter-spacing:-0.5px;line-height:1.1" id="globalRankTitle">ROOKIE CONTESTANT 1</div>
+          <div class="bar-bg"><div class="bar-fill" id="globalXpBar"></div></div>
+          <div style="display:flex;justify-content:space-between;width:100%;font-size:11px;font-weight:700;color:var(--muted)">
+            <span id="globalXpProgressText">0 / 1,000 XP to Rookie Contestant 2</span>
+            <span id="globalTotalXpText">0 Total Career XP</span>
+          </div>
+        </div>
+        <div style="background:#0e1015;border:1px solid var(--border);border-radius:10px;padding:10px 14px">
+          <div class="kicker">Career Overview</div>
+          <div style="font-size:20px;font-weight:900;margin:2px 0" id="globalMatchesCount">0 MATCHES</div>
+          <div class="sub-val" id="globalContractsDone">0 / 4 Contracts Completed</div>
+        </div>
+        <div style="background:#0e1015;border:1px solid var(--border);border-radius:10px;padding:10px 14px">
+          <div class="kicker">Shared Workout Debt</div>
+          <div style="font-size:20px;font-weight:900;color:var(--accent);margin:2px 0" id="globalRepsRemaining">0 REPS LEFT</div>
+          <div class="sub-val" id="globalPlankRemaining">00:00:00 Plank Left</div>
+        </div>
+        <div class="free-pass-box" id="globalFreePassBox">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="kicker" style="color:var(--cyan)">1-DAY FREE PASS</span>
+            <span class="badge" id="globalPassTokensBadge">2 / 2 LEFT</span>
+          </div>
+          <div style="font-size:14px;font-weight:900" id="globalPassStatusText">INACTIVE</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <span class="sub-val" id="globalPassSubText">10 free games today</span>
+            <button type="button" class="success" id="btnActivatePassLauncher" style="padding:3px 8px;font-size:10px" onclick="activateFreePass()">Activate</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0">
+        <div class="kicker">THE FINALS CAREER HUB — YOUR MATCHES, CONTRACTS &amp; WORKOUT</div>
+        <div class="sub-val">Track match stats, career progress, workout reps, plank &amp; training time</div>
+      </div>
+
+      <div id="gameLauncherGrid" class="game-launcher-grid"></div>
+      <div id="combinedTrainingOverview" class="panel" style="border-color:#344b70;margin-top:8px"><div class="panel-title">COMBINED TRAINING OVERVIEW</div><div class="sub-val" id="combinedTrainingText">Your THE FINALS workout progress and match history live here.</div></div>
+    </section>
+
+
+    <section id="screen-globalxp" class="screen">
+      <div class="panel" style="flex:0 0 auto">
+        <div class="panel-title"><span>GLOBAL XP // CAREER ACHIEVEMENTS</span><span class="badge accent" id="globalAchievementCount">0 / 50 UNLOCKED</span></div>
+        <div class="sub-val">A Minecraft-style achievement collection. Select any tile to inspect its goal, progress, XP reward, and unlock date.</div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap">
+          <strong id="achievementXpSummary">0 Achievement XP</strong>
+          <button class="ghost" onclick="openRankModal('career')">View Global Rank Ladder</button>
+        </div>
+      </div>
+      <div class="achievement-gallery-wrap"><div id="globalAchievementGrid" class="achievement-grid"></div></div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 1: DASHBOARD (ACTIVE GAME TELEMETRY)
+         ====================================================================== -->
+    <section id="screen-home" class="screen">
+      <div class="hero-bar">
+        <div>
+          <div class="kicker" id="homeActiveGameKicker">THE FINALS // MATCH #1 READY</div>
+          <div style="font-size:15px;font-weight:900;margin-top:2px" id="homeHeroHeadline">RECORD MATCH STATS, COMPLETE CONTRACTS &amp; WORK OUT</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button type="button" class="ghost" id="btnHomeFreePass" onclick="activateFreePass()" style="border-color:var(--cyan);color:var(--cyan)">1-Day Free Pass (2/2)</button>
+          <button class="ghost" onclick="switchScreen('launcher')">&larr; THE FINALS Hub</button>
+          <button class="primary hero-btn" id="btnStartRecording">START RECORDING MATCH #1</button>
+        </div>
+      </div>
+
+      <div class="grid-12">
+        <div class="panel c4">
+          <div class="panel-title">
+            <span id="statGameRankKicker">THE FINALS Rank</span>
+            <span class="badge accent" id="statNextRankBadge">1,000 XP TO NEXT</span>
+          </div>
+          <div style="font-size:24px;font-weight:900;margin:4px 0" id="statRank">OPEN QUALIFIER 1</div>
+          <div class="bar-bg"><div class="bar-fill" id="statXpBar"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:700">
+            <span id="statXpDetail">0 / 1,000 XP</span>
+            <span id="statGlobalRankNote">Career: ROOKIE CONTESTANT 1</span>
+          </div>
+          <div style="margin-top:auto;padding-top:10px">
+            <button type="button" class="ghost" style="width:100%" onclick="openRankModal('game')">Inspect Rank Ladder &rarr;</button>
+          </div>
+        </div>
+
+        <div class="panel c4">
+          <div class="panel-title">
+            <span id="statPerfTitle">KDR (Eliminations / Deaths)</span>
+            <span class="sub-val" id="statPerfTopRight">0 Eliminations / 0 Deaths</span>
+          </div>
+          <div style="font-size:32px;font-weight:900;color:var(--accent);margin:2px 0" id="statKdr">0.00</div>
+          <div class="sub-val" id="statAvgKad">Avg: 0.0 / 0.0 / 0.0</div>
+          <div style="margin-top:auto;display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:700;padding-top:8px;border-top:1px solid var(--border)">
+            <span>Matches Logged</span>
+            <span id="statGameMatchesMeta" style="color:var(--text)">0 Played</span>
+          </div>
+        </div>
+
+        <div class="panel c4">
+          <div class="panel-title">
+            <span>WIN RATE &amp; CONTRACTS</span>
+            <span class="badge" style="color:var(--green);border-color:var(--green)" id="statWinRateTop">0.0% WIN RATE</span>
+          </div>
+          <div style="font-size:26px;font-weight:900;margin:4px 0" id="statContractsSummary">0 / 4 <span style="font-size:14px;color:var(--muted);font-weight:700">CONTRACTS</span></div>
+          <div class="sub-val" id="statWld">0W • 0L • 0D</div>
+          <div style="margin-top:auto;display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:700;padding-top:8px;border-top:1px solid var(--border)">
+            <span>Top Mode</span>
+            <span id="statFavMode" style="color:var(--text)">No mode yet</span>
+          </div>
+        </div>
+
+        <button type="button" class="panel c3 debt-summary-trigger" id="btnShowWorkoutDebt" title="Click to inspect every remaining exercise">
+          <div class="kicker">Remaining Workout Debt <span style="float:right;color:var(--cyan)">VIEW DETAILS ↗</span></div>
+          <div style="font-size:26px;font-weight:900;color:var(--accent);margin:6px 0" id="statRemaining">0 <span style="font-size:14px;color:var(--muted)">REPS</span></div>
+          <div class="sub-val" id="statPlankRemaining">00:00:00 Plank left</div>
+          <div class="sub-val" style="margin-top:6px">Click to see every exercise still owed.</div>
+        </button>
+
+        <div class="panel c3">
+          <div class="kicker">Completed Reps</div>
+          <div style="font-size:26px;font-weight:900;color:var(--green);margin:6px 0" id="statCompletedReps">0</div>
+          <div class="sub-val" id="statTotalRepsEarned">Of 0 total earned</div>
+        </div>
+
+        <div class="panel c3">
+          <div class="kicker">Total Time Planked</div>
+          <div style="font-size:26px;font-weight:900;color:var(--cyan);margin:6px 0" id="statTimePlanked">00:00:00</div>
+          <div class="sub-val" id="statPlankEarnedMeta">Of 00:00:00 earned</div>
+        </div>
+
+        <div class="panel c3">
+          <div class="kicker">Active Workout Time</div>
+          <div style="font-size:26px;font-weight:900;color:var(--amber);margin:6px 0" id="statWorkoutTime">00:00:00</div>
+          <div class="sub-val" id="statAvgSession">Avg: 00:00 / match</div>
+        </div>
+      </div>
+      <div class="panel c12 xc-pattern-panel">
+        <div class="panel-title">
+          <span>XC CONDITIONING ROTATION // 6-MATCH PATTERN</span>
+          <span class="badge" id="homeXcCircuitBadge" style="border-color:var(--cyan);color:var(--cyan)">CIRCUIT A</span>
+        </div>
+        <div class="xc-pattern-grid" id="homeXcPattern">
+          <div class="xc-pattern-step"><strong>1 / 6</strong><span>Shin + Ankle</span></div>
+          <div class="xc-pattern-step"><strong>2 / 6</strong><span>Hip + Core</span></div>
+          <div class="xc-pattern-step"><strong>3 / 6</strong><span>Shin + Ankle</span></div>
+          <div class="xc-pattern-step"><strong>4 / 6</strong><span>Hip + Core</span></div>
+          <div class="xc-pattern-step"><strong>5 / 6</strong><span>Full XC Burn</span></div>
+          <div class="xc-pattern-step"><strong>6 / 6</strong><span>Rest + Switch</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 2: RECORD MATCH
+         ====================================================================== -->
+    <section id="screen-record" class="screen">
+      <div class="record-timer-panel">
+        <div class="record-timer-main">
+          <div>
+            <div class="kicker">GAME SESSION TIMER</div>
+            <div class="timer-display" id="gameTimerDisplay">00:00:00</div>
+            <div class="sub-val" id="gameTimerStatus">READY • TOTAL PLAY TIME 00:00:00</div>
+          </div>
+          <div class="record-timer-controls">
+            <button class="primary" id="btnStartGameTimer">Start</button>
+            <button id="btnPauseGameTimer" disabled>Pause</button>
+            <button class="success" id="btnFinishGameTimer" disabled>Finish &amp; Save</button>
+          </div>
+        </div>
+        <div class="record-timer-stat">
+          <div class="kicker">WORKOUT : GAMING RATIO</div>
+          <strong id="workoutGameRatio">—</strong>
+          <div class="sub-val" id="workoutGameRatioNote">Start tracking both to build your ratio</div>
+        </div>
+        <div class="record-timer-stat">
+          <div class="kicker">CAREER TIME TRACKED</div>
+          <strong id="recordTimeTotals">00:00:00 / 00:00:00</strong>
+          <div class="sub-val">Workout time / Game time</div>
+        </div>
+      </div>
+      <div class="grid-12">
+        <div class="panel c8">
+          <div class="panel-title">
+            <span><span class="num">01</span> // <span id="recGameLabel">THE FINALS</span> — RECORD MATCH #<span id="recMatchNum">1</span></span>
+            <div style="display:flex;gap:6px;align-items:center">
+              <span class="badge" style="border-color:var(--green);color:var(--green);display:none" id="recFreePassBadge">FREE PASS (10/10 LEFT)</span>
+              <span class="badge" style="border-color:var(--cyan);color:var(--cyan)" id="recCircuitBadge">CIRCUIT A</span>
+              <span class="badge" id="recModeAvgBadge">MODE AVERAGES SHOWN PER STAT</span>
+            </div>
+          </div>
+
+          <div class="top-form-grid">
+            <div class="field">
+              <label>Match Time (MM:SS) — optional exact timer result</label>
+              <input id="recMatchDuration" type="text" inputmode="numeric" placeholder="e.g. 12:34" autocomplete="off" style="background:#0d0f13;border:1px solid #353b4a;color:#fff;padding:8px 10px;border-radius:7px;font-size:13px;font-weight:700;width:100%">
+            </div>
+            <div class="field">
+              <label>Game Mode / Format</label>
+              <select id="recMode"></select>
+            </div>
+            <div class="field">
+              <label>Match Result</label>
+              <select id="recResult">
+                <option value="win">Victory</option>
+                <option value="loss" selected>Defeat</option>
+                <option value="draw">Draw</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Placement / Rank</label>
+              <select id="recTeamRank">
+                <option value="1">1st Place / MVP</option>
+                <option value="2">2nd Place</option>
+                <option value="3">3rd Place</option>
+                <option value="4" selected>4th / Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="stat-cards-grid" id="recordStatCards"></div>
+
+          <div style="margin-top:10px;display:flex;gap:8px;flex-shrink:0">
+            <button class="primary" style="flex:1;padding:11px;font-size:13px" id="btnSubmitMatch">SUBMIT MATCH #<span id="btnSubmitNum">1</span> &amp; START WORKOUT</button>
+            <button id="btnClearRecord" style="padding:11px 16px">Clear</button>
+          </div>
+        </div>
+
+        <div class="panel c4">
+          <div class="panel-title"><span><span class="num">++</span> // XP &amp; WORKOUT PREVIEW</span></div>
+          <div style="background:#0e1015;border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline">
+              <div>
+                <div class="kicker">Career &amp; Game XP Earned</div>
+                <div style="color:var(--green);font-size:26px;font-weight:900" id="prevXp">+0 XP</div>
+              </div>
+              <div style="text-align:right">
+                <div class="kicker" id="prevDowntimeLabel">Est. Respawn Downtime</div>
+                <div style="color:var(--amber);font-size:16px;font-weight:900" id="prevRespawnRange">0s - 0s</div>
+              </div>
+            </div>
+            <div class="sub-val" style="margin-top:4px" id="prevXcNote">Match #1 XC Rotation</div>
+          </div>
+          <div class="kicker" style="margin-bottom:6px">Exercises Added (Plank uses max est.)</div>
+          <div id="prevExerciseList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:5px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 3: CONTRACTS & ACHIEVEMENTS
+         ====================================================================== -->
+    <section id="screen-contracts" class="screen">
+      <div class="grid-12">
+        <div class="panel c6">
+          <div class="panel-title">
+            <span><span class="num">02</span> // <span id="contractsGameName">THE FINALS</span> CONTRACTS</span>
+            <span class="badge accent" id="contractsBonusBadge">SPONSOR CIRCUIT</span>
+          </div>
+          <div class="sub-val" style="margin-bottom:8px">Multi-stage game contracts automatically track across matches and award massive bonus XP.</div>
+          <div id="gameContractsList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+
+        <div class="panel c6">
+          <div class="panel-title"><span>⚡ // WEEKLY CHALLENGES</span><span class="badge" id="weeklyChallengeBadge">THIS WEEK</span></div>
+          <div class="sub-val" style="margin-bottom:8px">Fresh objectives every Monday. Rewards are added to global career XP automatically.</div>
+          <div id="weeklyChallengesList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 4: WORKOUT
+         ====================================================================== -->
+    <section id="screen-workout" class="screen">
+      <div class="grid-12" style="flex:0 0 auto">
+        <div class="panel c5">
+          <div class="panel-title">
+            <span><span class="num">03</span> // WORKOUT TIMER</span>
+            <span class="badge accent" id="timerBadge">READY</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div class="timer-display" id="timerDisplay">00:00:00</div>
+            <div style="display:flex;gap:6px">
+              <button id="btnPauseResume" disabled>Pause</button>
+              <button class="primary" id="btnFinishWorkout" disabled>Finish &amp; Save</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel c7">
+          <div class="panel-title">
+            <span><span class="num">XC</span> // ACTIVE RUNNER &amp; CIRCUIT FOCUS</span>
+            <span class="badge" style="border-color:var(--cyan);color:var(--cyan)" id="xcFocusBadge">STANDBY</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div>
+              <div style="font-weight:800;font-size:14px" id="xcFocusTitle">Submit a match to activate XC rotation</div>
+              <div class="sub-val" id="xcFocusDesc">Highlighted blue cards show your current match-number XC conditioning exercises.</div>
+            </div>
+            <button class="success" id="btnNextMatch" style="padding:10px 16px;white-space:nowrap">NEXT MATCH &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel c12" style="flex:1">
+        <div class="panel-title">
+          <span><span class="num">04</span> // SHARED EXERCISE LEDGER</span>
+          <span class="sub-val" id="ledgerTotals">Reps Left: 0 | Plank Left: 00:00:00</span>
+        </div>
+        <div class="workout-ledger-layout">
+          <div class="ex-grid" id="exerciseGrid"></div>
+          <aside class="completion-log">
+            <div class="panel-title"><span>COMPLETED SETS</span><span class="badge" id="completionLogCount">0 LOGS</span></div>
+            <div class="sub-val" style="margin-bottom:8px">Every individual entry, in the order you logged it.</div>
+            <div class="completion-log-list" id="completionLogList"><div class="sub-val">Your completed sets will appear here.</div></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- ======================================================================
+         SCREEN 5: HISTORY
+         ====================================================================== -->
+    <section id="screen-history" class="screen">
+      <div class="panel c12" style="flex:1">
+        <div class="panel-title">
+          <span><span class="num">05</span> // HISTORY &amp; ANALYTICS</span>
+          <div class="sub-tabs">
+            <button class="sub-tab-btn active" data-htab="games">Match History (<span id="histGameFilterName">THE FINALS</span>)</button>
+            <button class="sub-tab-btn" data-htab="allgames">All Games Log</button>
+            <button class="sub-tab-btn" data-htab="workouts">Workout History (3-Month Widgets)</button>
+          </div>
+        </div>
+
+        <div id="htab-games" style="display:flex;flex-direction:column;flex:1;min-height:0">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Match</th>
+                  <th>Game</th>
+                  <th>Mode</th>
+                  <th>Result</th>
+                  <th>Rank</th>
+                  <th>Core Stats</th>
+                  <th>Objective / Mode Stats</th>
+                  <th>Downtime</th>
+                  <th>XP Earned</th>
+                  <th>Match Time</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="htab-workouts" style="display:none;flex-direction:column;flex:1;min-height:0;gap:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0">
+            <div class="chart-legend" id="chartLegend"></div>
+            <div class="sub-val">3-Month Exercise Breakdown (Plank measured in seconds)</div>
+          </div>
+          <div class="widget-grid" id="workoutWidgetsGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- CONFIG / RULES MODAL -->
+<div class="modal-backdrop" id="rulesModal">
+  <div class="modal">
+    <div class="panel-title" style="margin:0">
+      <span><span class="num">CFG</span> // CONFIGURABLE XP &amp; EXERCISE MULTIPLIERS</span>
+      <button class="ghost" id="btnCloseRules">Close</button>
+    </div>
+    <div class="sub-val">Adjust global XP awards, downtime conversion, or exercise rep multipliers below.</div>
+    <div class="modal-body" id="rulesEditorBody"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button class="ghost" id="btnRestoreRules">Restore Defaults</button>
+      <button class="primary" id="btnSaveRules">Save Rules</button>
+    </div>
+  </div>
+</div>
+
+<!-- RANK & TIER PROGRESSION MODAL -->
+<div class="modal-backdrop" id="rankModal">
+  <div class="modal rank-modal">
+    <div class="panel-title" style="margin:0">
+      <span><span class="num">RNK</span> // RANK &amp; TIER PROGRESSION INSPECTOR</span>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab-btn active" id="rankTabCareer" onclick="switchRankModalTab('career')">Unified Career Rank</button>
+          <button type="button" class="sub-tab-btn" id="rankTabGame" onclick="switchRankModalTab('game')">THE FINALS Rank</button>
+        </div>
+        <button type="button" class="ghost" id="btnCloseRankModal">Close</button>
+      </div>
+    </div>
+
+    <div class="rank-showcase" id="rankModalShowcase"></div>
+    <div class="rank-bars-grid" id="rankModalBars"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0">
+      <div class="kicker">FULL 8-DIVISION / 40-TIER LADDER ROADMAP</div>
+      <div class="sub-val" id="rankModalLadderMeta">0 / 40 Tiers Unlocked</div>
+    </div>
+    <div class="rank-roadmap-list" id="rankModalRoadmap"></div>
+  </div>
+</div>
+
+<!-- FREE PASS CONFIRMATION MODAL -->
+<div class="modal-backdrop" id="freePassConfirmModal">
+  <div class="modal" style="width:min(420px,92vw);padding:18px 20px;gap:12px">
+    <div class="panel-title" style="margin:0">
+      <span><span class="num" style="color:var(--cyan)">PASS</span> // CONFIRM 1-DAY FREE PASS</span>
+    </div>
+    <div style="font-size:13px;font-weight:700;color:var(--text);line-height:1.45">
+      Are you sure you would like to use your free pass?
+    </div>
+    <div class="sub-val" id="freePassConfirmSub">
+      This will use 1 of your 2 monthly passes and grant up to 10 exercise-free matches until midnight tonight.
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px">
+      <button type="button" class="ghost" id="btnCancelFreePass">No</button>
+      <button type="button" class="success" id="btnConfirmFreePass">Yes</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-backdrop" id="workoutDebtModal">
+  <div class="modal" style="width:min(560px,94vw)">
+    <div class="panel-title"><span>REMAINING WORKOUT DEBT</span><button class="ghost" id="btnCloseWorkoutDebt">CLOSE ✕</button></div>
+    <div class="sub-val">All outstanding reps and plank time are listed separately below.</div>
+    <div id="workoutDebtDetails" style="display:flex;flex-direction:column;gap:7px;overflow-y:auto"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="rankUpModal">
+  <div class="modal rank-celebration">
+    <div class="firework-field" id="rankFireworks"></div>
+    <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px">
+      <div style="font-size:42px">🏆</div>
+      <div class="kicker" style="color:#ffd166">CAREER MILESTONE ACHIEVED</div>
+      <h2>RANK UP!</h2>
+      <div class="rank-new-title" id="rankUpNewTitle">NEW RANK</div>
+      <div class="sub-val" id="rankUpSubtitle">Your grind paid off.</div>
+      <div id="rankUpDetails" style="display:flex;flex-direction:column;gap:6px;width:100%;margin:8px 0"></div>
+      <button class="primary" id="btnCloseRankUp" style="padding:12px 28px">LET'S GO!</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-backdrop" id="sponsorInfoModal">
+  <div class="modal" style="width:min(540px,94vw)">
+    <div class="panel-title"><span id="sponsorInfoTitle">SPONSOR PROFILE</span><button class="ghost" onclick="closeSponsorInfo()">CLOSE ✕</button></div>
+    <div class="badge accent" id="sponsorInfoTagline">SPONSOR</div>
+    <div id="sponsorInfoBlurb" style="font-size:14px;line-height:1.55"></div>
+    <div class="sub-val" id="sponsorInfoSupport"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px"><button class="ghost" onclick="closeSponsorInfo()">Back to sponsors</button><button class="primary" id="btnConfirmSponsorSign">Sign with this team</button></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="achievementDetailModal">
+  <div class="modal" style="width:min(520px,94vw)">
+    <div class="panel-title"><span id="achievementDetailCategory">CAREER ACHIEVEMENT</span><button class="ghost" onclick="closeAchievementDetail()">CLOSE ✕</button></div>
+    <div style="display:flex;align-items:center;gap:12px"><div id="achievementDetailIcon" style="font-size:36px">🏆</div><div><h2 id="achievementDetailTitle">Achievement</h2><div class="sub-val" id="achievementDetailStatus"></div></div></div>
+    <div id="achievementDetailDesc" style="line-height:1.5"></div>
+    <div class="bar-bg"><div class="bar-fill" id="achievementDetailProgress"></div></div>
+    <div class="sub-val" id="achievementDetailProgressText"></div>
+    <div class="contract-card"><div style="display:flex;justify-content:space-between"><strong>XP REWARD</strong><strong id="achievementDetailXp">+0 XP</strong></div><div style="display:flex;justify-content:space-between"><span class="sub-val">Unlocked</span><strong id="achievementDetailDate">Not yet unlocked</strong></div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Saved</div>
+
+<script>
+// ============================================================================
+// 1. RANK PROGRESSION ENGINE (SAME XP CURVE, TAILORED NAMES PER GAME & TOTAL)
+// ============================================================================
+const XP_CURVE_STEPS = [1000, 1500, 2200, 3000, 4000, 5000, 6500, 8000];
+
+const GLOBAL_CAREER_DIVISIONS = [
+  { name: 'ROOKIE CONTESTANT',   circuit: 'TIER 1 // MULTIVERSE INITIATE',      color: '#949ba8', lore: 'Entry-level operator stepping into the arena and establishing baseline physical conditioning.' },
+  { name: 'GRIDRUNNER',          circuit: 'TIER 2 // CROSS-REALM OPERATIVE',    color: '#38bdf8', lore: 'Proven competitor mastering movement, stamina, and consistent post-match workout discipline.' },
+  { name: 'STRIKE VANGUARD',     circuit: 'TIER 3 // TACTICAL SPECIALIST',      color: '#38e08c', lore: 'Frontline playmaker turning high-pressure engagements and objective control into serious athletic volume.' },
+  { name: 'CHRONO VETERAN',      circuit: 'TIER 4 // FRONTLINE COMMANDER',      color: '#ffb84d', lore: 'Battle-hardened veteran with hundreds of reps logged and relentless XC conditioning endurance.' },
+  { name: 'APEX WARLORD',        circuit: 'TIER 5 // CHAMPIONSHIP CONTENDER',   color: '#ff7a80', lore: 'Dominant arena threat feared across brackets, combining top-tier KDR with elite physical output.' },
+  { name: 'GALACTIC MARSHAL',    circuit: 'TIER 6 // MULTIVERSE PARAGON',       color: '#a78bfa', lore: 'High-command strategist demonstrating championship win rates and unbroken training consistency.' },
+  { name: 'CELESTIAL SOVEREIGN', circuit: 'TIER 7 // LEGENDARY ASCENDANT',      color: '#60a5fa', lore: 'Near-mythic competitor operating at peak mechanical skill and ironclad aerobic resilience.' },
+  { name: 'OMNIVERSE IMMORTAL',  circuit: 'TIER 8 // HALL OF FAME APEX',        color: '#ff2e38', lore: 'The ultimate pinnacle of gaming mastery and real-world physical conditioning.' }
+];
+
+const GAME_RANK_DIVISIONS = {
+  the_finals: [
+    { name: 'OPEN QUALIFIER',   circuit: 'SPONSOR TIER 1 // OSPUZE ROOKIE',      color: '#949ba8', lore: 'Fresh contestant entering the virtual arena under OSPUZE rookie sponsorship.' },
+    { name: 'CASHBOX RUNNER',   circuit: 'SPONSOR TIER 2 // HOLTOW CONTENDER',    color: '#38bdf8', lore: 'Agile vault runner insured by HOLTOW, building speed and lower-leg XC durability.' },
+    { name: 'VAULT BREACHER',   circuit: 'SPONSOR TIER 3 // ISEUL-T TACTICIAN',   color: '#38e08c', lore: 'Stylish breach specialist turning destructible arenas into highlight-reel cashouts.' },
+    { name: 'ARENA WRECKER',    circuit: 'SPONSOR TIER 4 // ENGIMO VETERAN',      color: '#ffb84d', lore: 'High-impact demolitionist controlling platforms and racking up damage & squats.' },
+    { name: 'CASHOUT KINGPIN',  circuit: 'SPONSOR TIER 5 // DISSUN PRO',          color: '#ff7a80', lore: 'Power-backed tournament closer capable of stealing last-second vaults under fire.' },
+    { name: 'SHOWSTOPPER',      circuit: 'SPONSOR TIER 6 // VAIIYA ELITE',        color: '#a78bfa', lore: 'Prime-time broadcast sensation commanding the spotlight and crushing sponsor contracts.' },
+    { name: 'DIAMOND SPONSOR',  circuit: 'SPONSOR TIER 7 // WORLD TOUR FINALS',   color: '#60a5fa', lore: 'World Tour finalist competing among the top 1% of arena contestants.' },
+    { name: 'RUBY THE FINALS',  circuit: 'SPONSOR TIER 8 // TOP 500 CONTESTANT',  color: '#ff2e38', lore: 'Undisputed Ruby-tier legend of THE FINALS—the highest honor in the virtual arena.' }
+  ]
+  /* FUTURE REFERENCE — ADDITIONAL GAME RANK DIVISIONS:
+  ,
+  cod_warzone: [
+    { name: 'VERDANSK RECRUIT', circuit: 'DEPLOYMENT 1 // BOOTCAMP CADET',      color: '#949ba8' },
+    { name: 'GULAG SURVIVOR',   circuit: 'DEPLOYMENT 2 // RECON OPERATIVE',       color: '#38bdf8' },
+    { name: 'BOUNTY HUNTER',    circuit: 'DEPLOYMENT 3 // SHADOW COMPANY',        color: '#38e08c' },
+    { name: 'LOADOUT DROPPER',  circuit: 'DEPLOYMENT 4 // TASK FORCE 141',        color: '#ffb84d' },
+    { name: 'GAS MASK REAPER',  circuit: 'DEPLOYMENT 5 // CRIMSON TIER',          color: '#ff7a80' },
+    { name: 'NUKE CHAMPION',    circuit: 'DEPLOYMENT 6 // IRIDESCENT OPS',        color: '#a78bfa' },
+    { name: 'URZIKSTAN GHOST',  circuit: 'DEPLOYMENT 7 // BLACKCELL LEGEND',      color: '#60a5fa' },
+    { name: 'WARZONE OVERLORD', circuit: 'DEPLOYMENT 8 // TOP 250 WARLORD',       color: '#38e08c' }
+  ],
+  fortnite: [
+    { name: 'BATTLE BUS NOOB',  circuit: 'ISLAND 1 // SPAWN ISLAND SCOUT',        color: '#949ba8' },
+    { name: 'SLURP FORAGER',    circuit: 'ISLAND 2 // TILTED TOWERS SURVIVOR',    color: '#38bdf8' },
+    { name: 'STORM CHASER',     circuit: 'ISLAND 3 // LOOT LAKE RAIDER',          color: '#38e08c' },
+    { name: 'RIFT WALKER',      circuit: 'ISLAND 4 // ZERO POINT SPECIALIST',     color: '#ffb84d' },
+    { name: 'MYTHIC WIELDER',   circuit: 'ISLAND 5 // CHAMPION DIVISION',         color: '#ff7a80' },
+    { name: 'CROWNED VICTOR',   circuit: 'ISLAND 6 // FNCS CONTENDER',            color: '#a78bfa' },
+    { name: 'UNREAL BUILDER',   circuit: 'ISLAND 7 // UNREAL RANKED',             color: '#60a5fa' },
+    { name: 'ISLAND SOVEREIGN', circuit: 'ISLAND 8 // VICTORY ROYALE MYTH',       color: '#a78bfa' }
+  ],
+  marvel_rivals: [
+    { name: 'S.H.I.E.L.D. CADET',   circuit: 'TIMELINE 1 // NEW YORK RECRUIT',    color: '#949ba8' },
+    { name: 'WEB-SLINGER',          circuit: 'TIMELINE 2 // TOKYO 2099 AGENT',    color: '#38bdf8' },
+    { name: 'WAKANDAN GUARD',       circuit: 'TIMELINE 3 // INTERGALACTIC HERO',  color: '#38e08c' },
+    { name: 'ASGARDIAN CHAMPION',   circuit: 'TIMELINE 4 // YGGSGARD DEFENDER',   color: '#ffb84d' },
+    { name: 'SORCERER SUPREME',     circuit: 'TIMELINE 5 // GRANDMASTER HERO',    color: '#ff7a80' },
+    { name: 'CELESTIAL AVENGER',    circuit: 'TIMELINE 6 // CELESTIAL TIER',      color: '#a78bfa' },
+    { name: 'ETERNITY GUARDIAN',    circuit: 'TIMELINE 7 // ETERNITY RANKED',     color: '#60a5fa' },
+    { name: 'ONE ABOVE ALL',        circuit: 'TIMELINE 8 // CHRONOVERSE GOD',     color: '#38bdf8' }
+  ],
+  helldivers_2: [
+    { name: 'SUPER CADET',      circuit: 'GALACTIC WAR 1 // MARS TRAINING',       color: '#949ba8' },
+    { name: 'SPACE CHIEF',      circuit: 'GALACTIC WAR 2 // MALEVELON VET',       color: '#38bdf8' },
+    { name: 'DEATH CAPTAIN',    circuit: 'GALACTIC WAR 3 // TERMINID SLAYER',     color: '#38e08c' },
+    { name: 'STAR MARSHAL',     circuit: 'GALACTIC WAR 4 // AUTOMATON BREAKER',   color: '#ffb84d' },
+    { name: 'SKULL ADMIRAL',    circuit: 'GALACTIC WAR 5 // HELLDIVE ELITE',      color: '#ff7a80' },
+    { name: 'FLEET ADMIRAL',    circuit: 'GALACTIC WAR 6 // SUPER HELLDIVE',      color: '#a78bfa' },
+    { name: 'GALACTIC COMMANDER',circuit:'GALACTIC WAR 7 // LIBERTY INCARNATE',   color: '#60a5fa' },
+    { name: 'SUPER PRIVATE',    circuit: 'GALACTIC WAR 8 // HERO OF SUPER EARTH', color: '#ffb84d' }
+  ]
+  */
+};
+
+function buildTiersFromDivisions(divisions) {
+  const tiers = [];
+  let cumulativeXp = 0;
+  divisions.forEach((div, idx) => {
+    const stepXp = XP_CURVE_STEPS[idx] || 8000;
+    for (let t = 1; t <= 5; t++) {
+      tiers.push({
+        label: `${div.name} ${t}`,
+        divName: div.name,
+        divIndex: idx,
+        subTier: t,
+        circuit: div.circuit,
+        color: div.color,
+        lore: div.lore || '',
+        minXp: cumulativeXp,
+        maxXp: cumulativeXp + stepXp,
+        stepXp
+      });
+      cumulativeXp += stepXp;
+    }
+  });
+  return tiers;
+}
+
+// Global rank remains a long-term multi-game career ladder. Individual game ranks are separate.
+const GLOBAL_CAREER_TIERS = buildTiersFromDivisions(GLOBAL_CAREER_DIVISIONS).map(t => ({
+  ...t, minXp: t.minXp * 16, maxXp: t.maxXp * 16, stepXp: t.stepXp * 16
+}));
+const GAME_TIERS_MAP = {};
+Object.keys(GAME_RANK_DIVISIONS).forEach(gId => {
+  const divisions = GAME_RANK_DIVISIONS[gId];
+  if (gId === 'the_finals') {
+    const finalsSteps = [3000, 5000, 7000, 10000, 13000, 16000, 21000, 26000];
+    const tiers = [];
+    let cursor = 0;
+    divisions.forEach((div, idx) => {
+      const stepXp = finalsSteps[idx];
+      for (let sub = 1; sub <= 5; sub++) {
+        tiers.push({ label:`${div.name} ${sub}`, divName:div.name, divIndex:idx, subTier:sub,
+          circuit:div.circuit, color:div.color, lore:div.lore || '', minXp:cursor, maxXp:cursor+stepXp, stepXp });
+        cursor += stepXp;
+      }
+    });
+    GAME_TIERS_MAP[gId] = tiers; // 505,000 total; clean integer thresholds throughout.
+  } else {
+    GAME_TIERS_MAP[gId] = buildTiersFromDivisions(divisions);
+  }
+});
+
+function computeRankFromTiers(tiers, xp) {
+  let current = tiers[0];
+  let idx = 0;
+  for (let i = 0; i < tiers.length; i++) {
+    if (xp >= tiers[i].minXp) {
+      current = tiers[i];
+      idx = i;
+    } else {
+      break;
+    }
+  }
+  const isMax = idx === tiers.length - 1 && xp >= current.maxXp;
+  const xpIntoTier = Math.max(0, xp - current.minXp);
+  const pct = isMax ? 100 : Math.min(100, Math.round((xpIntoTier / current.stepXp) * 100));
+  const nextLabel = idx < tiers.length - 1 ? tiers[idx + 1].label : 'MAX RANK';
+  const xpRemaining = isMax ? 0 : Math.max(0, current.maxXp - xp);
+  const totalLadderXp = tiers[tiers.length - 1].maxXp;
+  const masterPct = Math.min(100, Math.round((xp / totalLadderXp) * 1000) / 10);
+  return {
+    ...current,
+    idx,
+    totalTiers: tiers.length,
+    xpIntoTier,
+    pct,
+    nextLabel,
+    xpRemaining,
+    isMax,
+    totalLadderXp,
+    masterPct
+  };
+}
+
+function getCareerRankInfo(totalXp) {
+  return computeRankFromTiers(GLOBAL_CAREER_TIERS, totalXp);
+}
+
+function getGameRankInfo(gameId, gameXp) {
+  const tiers = GAME_TIERS_MAP[gameId] || GLOBAL_CAREER_TIERS;
+  return computeRankFromTiers(tiers, gameXp);
+}
+
+// ============================================================================
+// 2. SHARED EXERCISES & GAME REGISTRY (THE FINALS ACTIVE; OTHER GAMES COMMENTED FOR FUTURE REFERENCE)
+// ============================================================================
+// 2. STORAGE KEY, EXERCISE CATALOG, GAMES REGISTRY & DEFAULT STATE
+// ============================================================================
+const STORAGE_KEY = 'the_finals_operator_hub_v2_3';
+const LEGACY_STORAGE_KEYS = [
+  'the_finals_operator_hub_v2_3',
+  'operator_hub_multigame_v1',
+  'the_finals_operator_hub_v2_2',
+  'the_finals_operator_hub_v2_1',
+  'the_finals_operator_hub_v2'
+];
+
+const HISTORICAL_FINALS_DURATION_SECONDS = {
+  1: 600, 2: 600, 3: 600, 4: 600, 5: 600,
+  6: 720, 7: 720, 8: 720, 9: 720, 10: 720, 11: 720,
+  12: 600, 13: 2112
+}; // Mode-based estimates; #13 Point Break is the user's exact 35:12 duration.
+
+const WEEKLY_CHALLENGES = [
+  { id:'weekly_matches', title:'Arena Regular', desc:'Record 8 matches this week.', metric:'matches', target:8, xp:600 },
+  { id:'weekly_wins', title:'Victory Route', desc:'Win 4 matches this week.', metric:'wins', target:4, xp:750 },
+  { id:'weekly_kills', title:'Elimination Run', desc:'Earn 60 eliminations this week.', metric:'kills', target:60, xp:700 },
+  { id:'weekly_assists', title:'Team Player', desc:'Earn 45 assists this week.', metric:'assists', target:45, xp:650 },
+  { id:'weekly_reps', title:'Rep Campaign', desc:'Log 250 exercise reps this week.', metric:'reps', target:250, xp:750 },
+  { id:'weekly_workouts', title:'Training Consistency', desc:'Finish 3 timed workout sessions this week.', metric:'workouts', target:3, xp:900 },
+  { id:'weekly_plank', title:'Core Control', desc:'Complete 5 minutes of plank this week.', metric:'plank', target:300, xp:700 },
+  { id:'weekly_damage', title:'Damage Dealer', desc:'Deal 20,000 total damage this week.', metric:'damage', target:20000, xp:800 },
+  { id:'weekly_objective', title:'Objective Operator', desc:'Earn 12,000 objective score this week.', metric:'objective', target:12000, xp:800 },
+  { id:'weekly_revives', title:'Back in the Fight', desc:'Get 12 revives this week.', metric:'revives', target:12, xp:650 }
+];
+
+const FINALS_SPONSOR_INFO = {
+  OSPUZE: { tagline:'REFRESHMENT PARTNER', blurb:'OSPUZE backs contestants with arena refreshment, high-energy branding, and a bright, upbeat tournament identity. Their contract focuses on showing up, staying active, and building momentum through consistent play.', support:'Consistency • Match participation • Momentum' },
+  HOLTOW: { tagline:'INSURANCE & RISK PARTNER', blurb:'HOLTOW is the arena’s insurance-minded sponsor. They value calculated risks, surviving tough rounds, and proving that every contest is worth backing.', support:'Risk management • Resilience • Results' },
+  'ISEUL-T': { tagline:'STYLE & APPAREL PARTNER', blurb:'ISEUL-T supports contestants who bring personality to the arena. Their brand is built around fashion, presentation, and making every match a statement.', support:'Style • Team presence • Showmanship' },
+  ENGIMO: { tagline:'NETWORK & CONNECTIVITY PARTNER', blurb:'ENGIMO supports connected contestants who help their teams stay coordinated. Their objectives reward assists, objective play, and reliable teamwork.', support:'Teamwork • Coordination • Objectives' },
+  DISSUN: { tagline:'POWER & ENERGY PARTNER', blurb:'DISSUN is an energy-focused sponsor that values high output and decisive performances. Their contract emphasizes damage, eliminations, and winning under pressure.', support:'Power • Damage • Competitive drive' },
+  VAIIYA: { tagline:'SECURITY & INTELLIGENCE PARTNER', blurb:'VAIIYA backs precise, disciplined contestants. Their objectives reward awareness, support for teammates, and controlled execution across the arena.', support:'Precision • Support • Tactical discipline' }
+};
+
+const FINALS_SPONSOR_CHAINS = {
+  OSPUZE: [
+    [
+      {title:'First Pour',desc:'Record 2 matches.',metric:'matches',target:2,xp:120},
+      {title:'Good Company',desc:'Earn 8 assists.',metric:'assists',target:8,xp:120},
+      {title:'Arena Presence',desc:'Earn 15 eliminations.',metric:'kills',target:15,xp:150},
+      {title:'Fresh Start',desc:'Win 1 match.',metric:'wins',target:1,xp:160}
+    ],
+    [
+      {title:'Keep It Flowing',desc:'Record 5 matches in this stage.',metric:'matches',target:5,xp:180},
+      {title:'Team Refresh',desc:'Earn 20 assists in this stage.',metric:'assists',target:20,xp:180},
+      {title:'Energy Burst',desc:'Earn 35 eliminations in this stage.',metric:'kills',target:35,xp:200},
+      {title:'Momentum Builder',desc:'Win 2 matches in this stage.',metric:'wins',target:2,xp:220}
+    ],
+    [
+      {title:'Crowd Favorite',desc:'Record 5 matches in this stage.',metric:'matches',target:5,xp:240},
+      {title:'Reliable Support',desc:'Earn 17 assists in this stage.',metric:'assists',target:17,xp:240},
+      {title:'Highlight Reel',desc:'Earn 30 eliminations in this stage.',metric:'kills',target:30,xp:260},
+      {title:'Winning Flavor',desc:'Win 3 matches in this stage.',metric:'wins',target:3,xp:280}
+    ],
+    [
+      {title:'Main Stage',desc:'Record 8 matches in this stage.',metric:'matches',target:8,xp:300},
+      {title:'All-Star Partner',desc:'Earn 30 assists in this stage.',metric:'assists',target:30,xp:300},
+      {title:'Ospuze MVP',desc:'Earn 45 eliminations in this stage.',metric:'kills',target:45,xp:350},
+      {title:'The Big Refresh',desc:'Win 4 matches in this stage.',metric:'wins',target:4,xp:400}
+    ]
+  ],
+  HOLTOW: [
+    [
+      {title:'Policy Started',desc:'Record 2 matches.',metric:'matches',target:2,xp:120},
+      {title:'Risk Review',desc:'Record 8 deaths.',metric:'deaths',target:8,xp:120},
+      {title:'Claim Assessment',desc:'Earn 15 eliminations.',metric:'kills',target:15,xp:150},
+      {title:'Safe Return',desc:'Win 1 match.',metric:'wins',target:1,xp:160}
+    ],
+    [
+      {title:'Coverage Extended',desc:'Record 5 matches in this stage.',metric:'matches',target:5,xp:180},
+      {title:'Incident Report',desc:'Record 17 deaths in this stage.',metric:'deaths',target:17,xp:180},
+      {title:'Countermeasure',desc:'Earn 30 eliminations in this stage.',metric:'kills',target:30,xp:200},
+      {title:'Low-Risk Return',desc:'Win 2 matches in this stage.',metric:'wins',target:2,xp:220}
+    ],
+    [
+      {title:'Premium Client',desc:'Record 5 matches in this stage.',metric:'matches',target:5,xp:240},
+      {title:'Full Disclosure',desc:'Record 20 deaths in this stage.',metric:'deaths',target:20,xp:240},
+      {title:'Asset Recovery',desc:'Earn 35 eliminations in this stage.',metric:'kills',target:35,xp:260},
+      {title:'Claim Approved',desc:'Win 3 matches in this stage.',metric:'wins',target:3,xp:280}
+    ],
+    [
+      {title:'Lifetime Coverage',desc:'Record 8 matches in this stage.',metric:'matches',target:8,xp:300},
+      {title:'Risk Veteran',desc:'Record 25 deaths in this stage.',metric:'deaths',target:25,xp:300},
+      {title:'Protected Asset',desc:'Earn 45 eliminations in this stage.',metric:'kills',target:45,xp:350},
+      {title:'Fully Insured',desc:'Win 4 matches in this stage.',metric:'wins',target:4,xp:400}
+    ]
+  ],
+  'ISEUL-T': [
+    [
+      {title:'Style Recon',desc:'Record 2 matches.',metric:'matches',target:2,xp:120},
+      {title:'First Impression',desc:'Earn 6 assists.',metric:'assists',target:6,xp:120},
+      {title:'Signature Damage',desc:'Deal 3,000 damage.',metric:'damage',target:3000,xp:150},
+      {title:'Runway Debut',desc:'Win 1 match.',metric:'wins',target:1,xp:160}
+    ],
+    [
+      {title:'Wardrobe Update',desc:'Record 5 matches in this stage.',metric:'matches',target:5,xp:180},
+      {title:'Team Aesthetic',desc:'Earn 14 assists in this stage.',metric:'assists',target:14,xp:180},
+      {title:'Fashion Forward',desc:'Deal 7,000 damage in this stage.',metric:'damage',target:7000,xp:200},
+      {title:'Look of Victory',desc:'Win 2 matches in this stage.',metric:'wins',target:2,xp:220}
+    ],
+    [
+      {title:'Trendsetter',desc:'Record 5 matches in this stage.',metric:'matches',target:5,xp:240},
+      {title:'Styled Support',desc:'Earn 20 assists in this stage.',metric:'assists',target:20,xp:240},
+      {title:'Catwalk Combat',desc:'Deal 15,000 damage in this stage.',metric:'damage',target:15000,xp:260},
+      {title:'Crowd Applause',desc:'Win 3 matches in this stage.',metric:'wins',target:3,xp:280}
+    ],
+    [
+      {title:'Icon Status',desc:'Record 8 matches in this stage.',metric:'matches',target:8,xp:300},
+      {title:'House Favorite',desc:'Earn 30 assists in this stage.',metric:'assists',target:30,xp:300},
+      {title:'Signature Collection',desc:'Deal 25,000 damage in this stage.',metric:'damage',target:25000,xp:350},
+      {title:'Runway Champion',desc:'Win 4 matches in this stage.',metric:'wins',target:4,xp:400}
+    ]
+  ],
+  ENGIMO: [
+    [
+      {title:'Network Check',desc:'Record 2 matches.',metric:'matches',target:2,xp:120},
+      {title:'Signal Boost',desc:'Earn 8 assists.',metric:'assists',target:8,xp:120},
+      {title:'Data Capture',desc:'Earn 2,500 objective score.',metric:'objective',target:2500,xp:150},
+      {title:'Connected Win',desc:'Win 1 match.',metric:'wins',target:1,xp:160}
+    ],
+    [
+      {title:'Stable Connection',desc:'Record 5 matches in this stage.',metric:'matches',target:5,xp:180},
+      {title:'Relay Support',desc:'Earn 17 assists in this stage.',metric:'assists',target:17,xp:180},
+      {title:'Objective Uplink',desc:'Earn 7,500 objective score.',metric:'objective',target:7500,xp:200},
+      {title:'Team Sync',desc:'Win 2 matches in this stage.',metric:'wins',target:2,xp:220}
+    ],
+    [
+      {title:'High Bandwidth',desc:'Record 5 matches in this stage.',metric:'matches',target:5,xp:240},
+      {title:'Signal Captain',desc:'Earn 20 assists in this stage.',metric:'assists',target:20,xp:240},
+      {title:'System Pressure',desc:'Earn 15,000 objective score.',metric:'objective',target:15000,xp:260},
+      {title:'Network Champion',desc:'Win 3 matches in this stage.',metric:'wins',target:3,xp:280}
+    ],
+    [
+      {title:'Global Coverage',desc:'Record 8 matches in this stage.',metric:'matches',target:8,xp:300},
+      {title:'Master Coordinator',desc:'Earn 30 assists in this stage.',metric:'assists',target:30,xp:300},
+      {title:'Core Infrastructure',desc:'Earn 25,000 objective score.',metric:'objective',target:25000,xp:350},
+      {title:'Connected Champion',desc:'Win 4 matches in this stage.',metric:'wins',target:4,xp:400}
+    ]
+  ],
+  DISSUN: [
+    [
+      {title:'Power On',desc:'Record 2 matches.',metric:'matches',target:2,xp:120},
+      {title:'Voltage Test',desc:'Deal 3,000 damage.',metric:'damage',target:3000,xp:120},
+      {title:'Current Spike',desc:'Earn 15 eliminations.',metric:'kills',target:15,xp:150},
+      {title:'First Surge',desc:'Win 1 match.',metric:'wins',target:1,xp:160}
+    ],
+    [
+      {title:'Voltage Surge',desc:'Record 5 matches in this stage.',metric:'matches',target:5,xp:180},
+      {title:'High Output',desc:'Deal 9,000 damage in this stage.',metric:'damage',target:9000,xp:180},
+      {title:'Overload',desc:'Earn 30 eliminations in this stage.',metric:'kills',target:30,xp:200},
+      {title:'Power Shift',desc:'Win 2 matches in this stage.',metric:'wins',target:2,xp:220}
+    ],
+    [
+      {title:'Grid Breaker',desc:'Record 5 matches in this stage.',metric:'matches',target:5,xp:240},
+      {title:'Maximum Current',desc:'Deal 18,000 damage in this stage.',metric:'damage',target:18000,xp:240},
+      {title:'Arc Specialist',desc:'Earn 35 eliminations in this stage.',metric:'kills',target:35,xp:260},
+      {title:'Peak Load',desc:'Win 3 matches in this stage.',metric:'wins',target:3,xp:280}
+    ],
+    [
+      {title:'Power Authority',desc:'Record 8 matches in this stage.',metric:'matches',target:8,xp:300},
+      {title:'Full Discharge',desc:'Deal 30,000 damage in this stage.',metric:'damage',target:30000,xp:300},
+      {title:'Overwhelming Force',desc:'Earn 45 eliminations in this stage.',metric:'kills',target:45,xp:350},
+      {title:'Maximum Output',desc:'Win 4 matches in this stage.',metric:'wins',target:4,xp:400}
+    ]
+  ],
+  VAIIYA: [
+    [
+      {title:'Candidate Screening',desc:'Record 2 matches.',metric:'matches',target:2,xp:120},
+      {title:'Threat Analysis',desc:'Earn 8 assists.',metric:'assists',target:8,xp:120},
+      {title:'Precision Trial',desc:'Earn 2,500 objective score.',metric:'objective',target:2500,xp:150},
+      {title:'Clearance Granted',desc:'Win 1 match.',metric:'wins',target:1,xp:160}
+    ],
+    [
+      {title:'Field Intelligence',desc:'Record 5 matches in this stage.',metric:'matches',target:5,xp:180},
+      {title:'Support Protocol',desc:'Earn 17 assists in this stage.',metric:'assists',target:17,xp:180},
+      {title:'Precision Protocol',desc:'Earn 9,500 objective score.',metric:'objective',target:9500,xp:200},
+      {title:'Secure the Area',desc:'Win 2 matches in this stage.',metric:'wins',target:2,xp:220}
+    ],
+    [
+      {title:'Tactical Operator',desc:'Record 5 matches in this stage.',metric:'matches',target:5,xp:240},
+      {title:'Advanced Support',desc:'Earn 20 assists in this stage.',metric:'assists',target:20,xp:240},
+      {title:'Target Control',desc:'Earn 18,000 objective score.',metric:'objective',target:18000,xp:260},
+      {title:'Elite Clearance',desc:'Win 3 matches in this stage.',metric:'wins',target:3,xp:280}
+    ],
+    [
+      {title:'Classified Asset',desc:'Record 8 matches in this stage.',metric:'matches',target:8,xp:300},
+      {title:'Command Intelligence',desc:'Earn 30 assists in this stage.',metric:'assists',target:30,xp:300},
+      {title:'Perfect Execution',desc:'Earn 30,000 objective score.',metric:'objective',target:30000,xp:350},
+      {title:'Top Clearance',desc:'Win 4 matches in this stage.',metric:'wins',target:4,xp:400}
+    ]
+  ]
+};
+
+const EXERCISES = [
+  { id: 'pushups',   name: 'Push-ups',        unit: 'reps' },
+  { id: 'squats',    name: 'Squats',          unit: 'reps' },
+  { id: 'dips',      name: 'Bench Dips',      unit: 'reps' },
+  { id: 'twists',    name: 'Russian Twists',  unit: 'reps' },
+  { id: 'calves',    name: 'Calf Raises',     unit: 'reps' },
+  { id: 'bridges',   name: 'Glute Bridges',   unit: 'reps' },
+  { id: 'birdDogs',  name: 'Bird Dogs',       unit: 'reps' },
+  { id: 'tibialis',  name: 'Tibialis Raises', unit: 'reps' },
+  { id: 'plank',     name: 'Plank',           unit: 'sec'  }
+];
+
+const DEFAULT_RULES = {
+  globalXpMultiplier: 1.0,
+  xpDowntimePer10s: 2,
+  repsPerDowntime10s: 0,
+  xcBaseReps: 15
+};
+
+const GAMES_REGISTRY = {
+  the_finals: {
+    id: 'the_finals',
+    name: 'THE FINALS',
+    genre: '3v3v3 Arena Cashout FPS',
+    themeColor: '#ff2e38',
+    themeGlow: 'rgba(255, 46, 56, 0.25)',
+    xpScaleMultiplier: 1.0,
+    downtimeLabel: 'Est. Respawn & Wipe Downtime',
+    downtimeDriverStat: 'deaths',
+    downtimeMinPerUnit: 12,
+    downtimeMaxPerUnit: 25,
+    coreStats: [
+      { id: 'kills',   label: 'Eliminations', step: 1, xpPerUnit: 12, ex: 'pushups', repsPerUnit: 2 },
+      { id: 'assists', label: 'Assists',      step: 1, xpPerUnit: 6,  ex: 'twists',  repsPerUnit: 4 },
+      { id: 'deaths',  label: 'Deaths',       step: 1, xpPerUnit: 2,  ex: 'dips',    repsPerUnit: 4 }
+    ],
+    modes: {
+      quick_cash: {
+        name: 'Quick Cash',
+        winXp: 120,
+        drawXp: 50,
+        firstPlaceXp: 60,
+        stats: [
+          { id: 'objScore',    label: 'Objective Score', step: 500,  xpPer1000: 25, ex: 'squats',  repsPer1000: 12 },
+          { id: 'CombatScore', label: 'Damage',          step: 500,  xpPer1000: 22, ex: 'pushups', repsPer1000: 6  },
+          { id: 'revives',     label: 'Revives',         step: 1,    xpPerUnit: 10, ex: 'bridges', repsPerUnit: 4  }
+        ]
+      },
+      world_tour: {
+        name: 'World Tour (Cashout)',
+        winXp: 180,
+        drawXp: 70,
+        firstPlaceXp: 90,
+        stats: [
+          { id: 'objScore',    label: 'Objective Score', step: 500,  xpPer1000: 25, ex: 'squats',  repsPer1000: 12 },
+          { id: 'CombatScore', label: 'Damage',          step: 500,  xpPer1000: 22, ex: 'pushups', repsPer1000: 6  },
+          { id: 'revives',     label: 'Revives',         step: 1,    xpPerUnit: 10, ex: 'bridges', repsPerUnit: 4  }
+        ]
+      },
+      power_shift: {
+        name: 'Power Shift (5v5)',
+        winXp: 110,
+        drawXp: 45,
+        firstPlaceXp: 50,
+        stats: [
+          { id: 'objScore',    label: 'Platform Score',  step: 250,  xpPer1000: 30, ex: 'squats',  repsPer1000: 14 },
+          { id: 'CombatScore', label: 'Damage',          step: 500,  xpPer1000: 22, ex: 'pushups', repsPer1000: 6  },
+          { id: 'revives',     label: 'Revives',         step: 1,    xpPerUnit: 10, ex: 'bridges', repsPerUnit: 4  }
+        ]
+      },
+      ranked_tournament: {
+        name: 'Ranked Tournament',
+        winXp: 240,
+        drawXp: 90,
+        firstPlaceXp: 120,
+        stats: [
+          { id: 'objScore',    label: 'Objective Score', step: 500,  xpPer1000: 28, ex: 'squats',  repsPer1000: 12 },
+          { id: 'CombatScore', label: 'Damage',          step: 500,  xpPer1000: 25, ex: 'pushups', repsPer1000: 6  },
+          { id: 'revives',     label: 'Revives',         step: 1,    xpPerUnit: 12, ex: 'bridges', repsPerUnit: 4  }
+        ]
+      },
+      team_deathmatch: {
+        name: 'Team Deathmatch',
+        winXp: 90,
+        drawXp: 40,
+        firstPlaceXp: 45,
+        downtimeMinPerUnit: 3,
+        downtimeMaxPerUnit: 5,
+        stats: [
+          { id: 'CombatScore', label: 'Damage',          step: 500,  xpPer1000: 25, ex: 'pushups', repsPer1000: 7  },
+          { id: 'revives',     label: 'Revives',         step: 1,    xpPerUnit: 8,  ex: 'bridges', repsPerUnit: 3  }
+        ]
+      },
+      point_break: {
+        name: 'Point Break',
+        winXp: 160,
+        drawXp: 65,
+        firstPlaceXp: 80,
+        stats: [
+          { id: 'objScore',    label: 'Objective Score', step: 500,  xpPer1000: 26, ex: 'squats',  repsPer1000: 12 },
+          { id: 'CombatScore', label: 'Damage',          step: 500,  xpPer1000: 22, ex: 'pushups', repsPer1000: 6  },
+          { id: 'revives',     label: 'Revives',         step: 1,    xpPerUnit: 10, ex: 'bridges', repsPerUnit: 4  }
+        ]
+      },
+      solo_showdown: {
+        name: 'Solo Showdown',
+        winXp: 140,
+        drawXp: 55,
+        firstPlaceXp: 75,
+        stats: [
+          { id: 'objScore',    label: 'Objective Score', step: 500,  xpPer1000: 26, ex: 'squats',  repsPer1000: 12 },
+          { id: 'CombatScore', label: 'Damage',          step: 500,  xpPer1000: 22, ex: 'pushups', repsPer1000: 6  },
+          { id: 'roundsWon',   label: 'Rounds Survived', step: 1,    xpPerUnit: 20, ex: 'calves',  repsPerUnit: 8  }
+        ]
+      }
+    },
+    contracts: [
+      { id: 'tf_ospuze_1', stage: 'OSPUZE // STAGE I',   title: 'Arena Warmup',       desc: 'Complete 5 matches in THE FINALS',           metric: 'matches',       target: 5,     xpReward: 500  },
+      { id: 'tf_holtow_2', stage: 'HOLTOW // STAGE II',  title: 'Elimination Quota',  desc: 'Score 50 total Eliminations in THE FINALS',  metric: 'stat:kills',    target: 50,    xpReward: 900  },
+      { id: 'tf_dissun_3', stage: 'DISSUN // STAGE III', title: 'Cashout Specialist', desc: 'Accumulate 15,000 Objective Score',          metric: 'stat:objScore', target: 15000, xpReward: 1400 },
+      { id: 'tf_vaiiya_4', stage: 'VAIIYA // FINAL',     title: 'Showstopper Victor', desc: 'Win 10 matches in THE FINALS',               metric: 'wins',          target: 10,    xpReward: 2000 }
+    ]
+  },
+};
+
+function createFreshState() {
+  const earned = {};
+  const completed = {};
+  EXERCISES.forEach(e => {
+    earned[e.id] = 0;
+    completed[e.id] = 0;
+  });
+  return {
+    activeGameId: 'the_finals',
+    matches: [],
+    claimedContracts: {},
+    sponsorContract: { signedTeam: null, stage: 0, legacyOspuzeResetApplied: true },
+    achievementUnlocks: {},
+    rules: { ...DEFAULT_RULES },
+    lastXcRotation: null,
+    freePass: {
+      monthKey: getCurrentMonthKey(),
+      usedThisMonth: 0,
+      activeDate: null,
+      gamesUsedToday: 0
+    },
+    workout: {
+      earned,
+      completed,
+      monthlyLogs: {},
+      completionEntries: [],
+      sessionLogs: [],
+      currentSessionEntries: [],
+      totalSeconds: 0,
+      active: false,
+      paused: false,
+      elapsedBeforePause: 0,
+      startTimestamp: null
+    },
+    gameTimer: {
+      totalSeconds: 0,
+      active: false,
+      paused: false,
+      elapsedBeforePause: 0,
+      startTimestamp: null
+    },
+    weeklyChallenges: { claimed: {}, activeWeek: null, selectedIds: [] }
+  };
+}
+
+let state = loadState();
+
+// One-time correction for the accidental free-pass test activation.
+// This restores the two monthly passes without touching match, workout, XP,
+// rules, history, or any other saved career data.
+if (!state.freePass.passTestRollbackApplied) {
+  state.freePass.usedThisMonth = 0;
+  state.freePass.activeDate = null;
+  state.freePass.gamesUsedToday = 0;
+  state.freePass.passTestRollbackApplied = true;
+}
+
+function loadState() {
+  try {
+    // Search every known key and choose the most complete save. Older code
+    // treated any truthy `workout` object as a valid populated save, so a fresh
+    // empty state could win before an older key containing real match history.
+    let raw = null;
+    let fallbackRaw = null;
+    let bestScore = -1;
+    for (const key of LEGACY_STORAGE_KEYS) {
+      const candidate = localStorage.getItem(key);
+      if (!candidate) continue;
+      let parsedCandidate;
+      try { parsedCandidate = JSON.parse(candidate); } catch (_) { continue; }
+      if (!parsedCandidate || typeof parsedCandidate !== 'object') continue;
+      if (fallbackRaw === null) fallbackRaw = candidate;
+
+      const matchesCount = Array.isArray(parsedCandidate.matches) ? parsedCandidate.matches.length : 0;
+      const workout = parsedCandidate.workout || {};
+      const sumValues = obj => Object.values(obj || {}).reduce((sum, value) => sum + (Number(value) || 0), 0);
+      const earnedReps = sumValues(workout.earned);
+      const completedReps = sumValues(workout.completed);
+      const claimedCount = Object.keys(parsedCandidate.claimedContracts || {}).length;
+      const completionCount = Array.isArray(workout.completionEntries) ? workout.completionEntries.length : 0;
+      const sessionCount = Array.isArray(workout.sessionLogs) ? workout.sessionLogs.length : 0;
+      const score = matchesCount * 100000 + completionCount * 1000 + sessionCount * 500 +
+        claimedCount * 100 + earnedReps + completedReps +
+        (Number(workout.totalSeconds) || 0) + (Number(parsedCandidate.gameTimer?.totalSeconds) || 0) +
+        (parsedCandidate.sponsorContract?.signedTeam ? 10 : 0);
+      if (score > bestScore) {
+        bestScore = score;
+        raw = candidate;
+      }
+    }
+    if (raw === null) raw = fallbackRaw;
+    if (!raw) return createFreshState();
+    const parsed = JSON.parse(raw);
+    const fresh = createFreshState();
+
+    const migratedMatches = Array.isArray(parsed.matches) ? parsed.matches.map(m => {
+      const gameId = m.gameId || 'the_finals';
+      const coreStats = m.coreStats || {
+        kills: m.kills || 0,
+        assists: m.assists || 0,
+        deaths: m.deaths || 0
+      };
+      const gameMatchNum = Number(m.gameMatchNum ?? m.num ?? 0);
+      let estimatedDurationSeconds = Number(m.estimatedDurationSeconds) || (gameId === 'the_finals' ? HISTORICAL_FINALS_DURATION_SECONDS[gameMatchNum] : 0) || 0;
+      let jitterSeconds = Number(m.estimateJitterSeconds);
+      const exactHistorical = gameId === 'the_finals' && gameMatchNum === 13;
+      if (estimatedDurationSeconds && !exactHistorical && m.durationSeconds == null && !Number.isFinite(jitterSeconds)) {
+        jitterSeconds = Math.floor(Math.random() * 25);
+        estimatedDurationSeconds += jitterSeconds;
+      }
+      return {
+        ...m,
+        gameId,
+        gameName: m.gameName || (GAMES_REGISTRY[gameId]?.name || 'THE FINALS'),
+        coreStats,
+        ...(estimatedDurationSeconds ? {
+          estimatedDurationSeconds,
+          ...(exactHistorical ? { durationSource: 'user-provided exact duration' } : { durationSource: 'estimated from game mode with randomized seconds', estimateJitterSeconds: Number.isFinite(jitterSeconds) ? jitterSeconds : 0 })
+        } : {})
+      };
+    }) : [];
+
+    const legacyEarned = parsed.workout?.earned || parsed.exercises?.earned || {};
+    const legacyCompleted = parsed.workout?.completed || parsed.exercises?.completed || {};
+    if (legacyEarned.planks !== undefined && legacyEarned.plank === undefined) {
+      legacyEarned.plank = legacyEarned.planks;
+    }
+    if (legacyCompleted.planks !== undefined && legacyCompleted.plank === undefined) {
+      legacyCompleted.plank = legacyCompleted.planks;
+    }
+
+    const totalSec = parsed.workout?.totalSeconds ?? parsed.workout?.totalSavedSeconds ?? 0;
+
+    return {
+      ...fresh,
+      ...parsed,
+      activeGameId: GAMES_REGISTRY[parsed.activeGameId] ? parsed.activeGameId : 'the_finals',
+      matches: migratedMatches,
+      claimedContracts: parsed.claimedContracts || {},
+      rules: { ...DEFAULT_RULES, ...(parsed.rules || {}) },
+      freePass: {
+        monthKey: getCurrentMonthKey(),
+        usedThisMonth: 0,
+        activeDate: null,
+        gamesUsedToday: 0,
+        ...(parsed.freePass || {})
+      },
+      workout: {
+        ...fresh.workout,
+        ...(parsed.workout || {}),
+        earned: { ...fresh.workout.earned, ...legacyEarned },
+        completed: { ...fresh.workout.completed, ...legacyCompleted },
+        monthlyLogs: parsed.workout?.monthlyLogs || {},
+        completionEntries: Array.isArray(parsed.workout?.completionEntries) ? parsed.workout.completionEntries : [],
+        sessionLogs: Array.isArray(parsed.workout?.sessionLogs) ? parsed.workout.sessionLogs : [],
+        currentSessionEntries: Array.isArray(parsed.workout?.currentSessionEntries) ? parsed.workout.currentSessionEntries : [],
+        totalSeconds: totalSec
+      },
+      gameTimer: { ...fresh.gameTimer, ...(parsed.gameTimer || {}) },
+      sponsorContract: (() => {
+        const sponsor = { ...fresh.sponsorContract, ...(parsed.sponsorContract || {}) };
+        // Clear the old pre-selection OSPUZE assignment once, not on every load.
+        // After the user signs a sponsor in this version, that choice persists.
+        if (parsed.sponsorContract?.legacyOspuzeResetApplied !== true) {
+          if (sponsor.signedTeam === 'OSPUZE') {
+            sponsor.signedTeam = null;
+            sponsor.stage = 0;
+            sponsor.signedAt = null;
+            sponsor.stageStartedAt = null;
+          }
+          sponsor.legacyOspuzeResetApplied = true;
+        }
+        return sponsor;
+      })(),
+      achievementUnlocks: { ...(parsed.achievementUnlocks || {}) },
+      weeklyChallenges: { ...fresh.weeklyChallenges, ...(parsed.weeklyChallenges || {}), claimed: { ...(parsed.weeklyChallenges?.claimed || {}) }, selectedIds: Array.isArray(parsed.weeklyChallenges?.selectedIds) ? parsed.weeklyChallenges.selectedIds : [] }
+    };
+  } catch (err) {
+    return createFreshState();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    return true;
+  } catch (err) {
+    // Storage restrictions or quota errors must not stop the interface from
+    // rendering (especially the THE FINALS Hub). Keep the in-memory session usable.
+    console.error('Could not persist Operator Hub save:', err);
+    return false;
+  }
+}
+
+// Immediately persist any recovered legacy data onto STORAGE_KEY
+saveState();
+
+function getTodayDateKey() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+}
+
+function syncFreePassState() {
+  if (!state.freePass) {
+    state.freePass = { monthKey: getCurrentMonthKey(), usedThisMonth: 0, activeDate: null, gamesUsedToday: 0 };
+  }
+  const curMonth = getCurrentMonthKey();
+  const today = getTodayDateKey();
+  let changed = false;
+
+  if (state.freePass.monthKey !== curMonth) {
+    state.freePass.monthKey = curMonth;
+    state.freePass.usedThisMonth = 0;
+    changed = true;
+  }
+  if (state.freePass.activeDate && state.freePass.activeDate !== today) {
+    // Yesterday's pass expired; any unused games from yesterday do not carry over
+    state.freePass.activeDate = null;
+    state.freePass.gamesUsedToday = 0;
+    changed = true;
+  }
+  if (changed) saveState();
+
+  const isActiveToday = state.freePass.activeDate === today;
+  const gamesRemainingToday = isActiveToday ? Math.max(0, 10 - (state.freePass.gamesUsedToday || 0)) : 0;
+  const passesRemainingMonth = Math.max(0, 2 - (state.freePass.usedThisMonth || 0));
+
+  return {
+    isActiveToday,
+    hasFreeGamesLeft: isActiveToday && gamesRemainingToday > 0,
+    gamesRemainingToday,
+    gamesUsedToday: isActiveToday ? (state.freePass.gamesUsedToday || 0) : 0,
+    passesRemainingMonth
+  };
+}
+
+window.activateFreePass = function() {
+  const fp = syncFreePassState();
+  if (fp.isActiveToday) {
+    showToast(`1-Day Free Pass is already active today (${fp.gamesRemainingToday}/10 free games left).`);
+    return;
+  }
+  if (fp.passesRemainingMonth <= 0) {
+    showToast('No 1-Day Free Passes left this month (2/2 used).');
+    return;
+  }
+  $('freePassConfirmSub').textContent = `This will use 1 of your ${fp.passesRemainingMonth} remaining monthly passes and grant up to 10 exercise-free matches until midnight tonight.`;
+  $('freePassConfirmModal').classList.add('open');
+};
+
+function confirmActivateFreePass() {
+  const fp = syncFreePassState();
+  $('freePassConfirmModal').classList.remove('open');
+  if (fp.isActiveToday || fp.passesRemainingMonth <= 0) return;
+  state.freePass.usedThisMonth = (state.freePass.usedThisMonth || 0) + 1;
+  state.freePass.activeDate = getTodayDateKey();
+  state.freePass.gamesUsedToday = 0;
+  saveState();
+  renderLauncherScreen();
+  renderHomeScreen();
+  renderRecordScreen();
+  showToast('Free Pass active: match stats, XP, contracts & history still track; workout debt is skipped for up to 10 games.');
+}
+
+function getActiveGame() {
+  return GAMES_REGISTRY[state.activeGameId] || GAMES_REGISTRY.the_finals;
+}
+
+function applyGameTheme(gameCfg) {
+  document.documentElement.style.setProperty('--accent', gameCfg.themeColor);
+  document.documentElement.style.setProperty('--accent-glow', gameCfg.themeGlow);
+}
+
+function getCurrentMonthKey() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+}
+
+function recordExerciseCompletion(exId, amount) {
+  if (amount <= 0) return;
+  state.workout.completed[exId] = (state.workout.completed[exId] || 0) + amount;
+  if (!Array.isArray(state.workout.completionEntries)) state.workout.completionEntries = [];
+  const entry = { exId, amount, timestamp: new Date().toISOString() };
+  state.workout.completionEntries.push(entry);
+  if (!Array.isArray(state.workout.currentSessionEntries)) state.workout.currentSessionEntries = [];
+  state.workout.currentSessionEntries.push(entry);
+  const mKey = getCurrentMonthKey();
+  if (!state.workout.monthlyLogs[mKey]) state.workout.monthlyLogs[mKey] = {};
+  state.workout.monthlyLogs[mKey][exId] = (state.workout.monthlyLogs[mKey][exId] || 0) + amount;
+}
+
+// ============================================================================
+// 4. CALCULATORS, CONTRACTS & ACHIEVEMENTS ENGINE
+// ============================================================================
+function getGameMatches(gameId) {
+  return state.matches.filter(m => (m.gameId || 'the_finals') === gameId);
+}
+
+function getGameTotalXp(gameId) {
+  const gCfg = GAMES_REGISTRY[gameId];
+  const gMatches = getGameMatches(gameId);
+  const matchXp = gMatches.reduce((acc, m) => acc + (m.xp || 0), 0);
+  let contractXp = 0;
+  Object.entries(state.claimedContracts || {}).forEach(([id,c]) => { if (id.startsWith('sponsor_')) contractXp += Number(c.xp)||0; });
+  if (gCfg && gCfg.contracts) { gCfg.contracts.forEach(c => { if (state.claimedContracts[c.id]) contractXp += (state.claimedContracts[c.id].xp || c.xpReward || 0); }); }
+  return matchXp + contractXp;
+}
+
+function getContractProgress(gameId, contract) {
+  const gMatches = getGameMatches(gameId);
+  let current = 0;
+  if (contract.metric === 'matches') {
+    current = gMatches.length;
+  } else if (contract.metric === 'wins') {
+    current = gMatches.filter(m => m.result === 'win').length;
+  } else if (contract.metric.startsWith('stat:')) {
+    const statKey = contract.metric.split(':')[1];
+    gMatches.forEach(m => {
+      const cVal = m.coreStats?.[statKey] ?? m[statKey] ?? 0;
+      const mVal = m.modeStats?.[statKey] ?? 0;
+      current += (cVal || mVal);
+    });
+  }
+  const completed = current >= contract.target;
+  const pct = Math.min(100, Math.round((current / contract.target) * 100));
+  return { current, target: contract.target, completed, pct };
+}
+
+function getSponsorMetric(team, metric) {
+  const stageStartedAt = state.sponsorContract?.stageStartedAt || state.sponsorContract?.signedAt;
+  const stageStart = stageStartedAt ? new Date(stageStartedAt).getTime() : 0;
+  const matches = getGameMatches('the_finals').filter(m => !stageStart || new Date(m.timestamp || 0).getTime() >= stageStart);
+  if (metric === 'matches') return matches.length;
+  if (metric === 'wins') return matches.filter(m => m.result === 'win').length;
+  if (metric === 'kills' || metric === 'assists' || metric === 'deaths') return matches.reduce((sum,m) => sum + (Number(m.coreStats?.[metric] ?? m[metric]) || 0), 0);
+  if (metric === 'damage') return matches.reduce((sum,m) => sum + (Number(m.modeStats?.CombatScore ?? m.CombatScore) || 0), 0);
+  if (metric === 'objective') return matches.reduce((sum,m) => sum + (Number(m.modeStats?.objScore ?? m.objScore) || 0), 0);
+  return 0;
+}
+
+function evaluateAndAwardContracts(gameId) {
+  if (gameId !== 'the_finals' || !state.sponsorContract?.signedTeam) return 0;
+  const team = state.sponsorContract.signedTeam;
+  const stages = FINALS_SPONSOR_CHAINS[team] || [];
+  const stageIndex = Math.min(Number(state.sponsorContract.stage) || 0, stages.length);
+  if (stageIndex >= stages.length) return 0;
+  const quests = stages[stageIndex];
+  const allComplete = quests.every(q => getSponsorMetric(team, q.metric) >= q.target);
+  if (!allComplete) return 0;
+  const reward = quests.reduce((sum,q) => sum + q.xp, 0);
+  const advancedAt = new Date().toISOString();
+  state.claimedContracts[`sponsor_${team}_stage_${stageIndex+1}`] = { claimedAt:advancedAt, xp:reward };
+  state.sponsorContract.stage = stageIndex + 1;
+  state.sponsorContract.stageStartedAt = advancedAt;
+  return reward;
+}
+
+// Sum recorded match durations for career-time achievements and overview stats.
+// Prefer an exact user-entered duration, then the saved estimate, then the
+// historical Finals estimate used by the migration layer.
+function getHistoricalGameSeconds() {
+  if (!Array.isArray(state.matches)) return 0;
+  return state.matches.reduce((total, match) => {
+    const exact = Number(match?.durationSeconds);
+    const estimate = Number(match?.estimatedDurationSeconds);
+    const matchNum = Number(match?.gameMatchNum ?? match?.num ?? 0);
+    const fallback = (match?.gameId || 'the_finals') === 'the_finals'
+      ? (HISTORICAL_FINALS_DURATION_SECONDS[matchNum] || 0)
+      : 0;
+    return total + (exact > 0 ? exact : estimate > 0 ? estimate : fallback);
+  }, 0);
+}
+
+function getAllCareerAchievements() {
+  const totalMatches = state.matches.length;
+  const finalsMatches = getGameMatches('the_finals').length;
+  const totalWins = state.matches.filter(m => m.result === 'win').length;
+  const finalsWins = getGameMatches('the_finals').filter(m => m.result === 'win').length;
+  const totalLosses = state.matches.filter(m => m.result === 'loss').length;
+  const totalAssists = state.matches.reduce((n,m)=>n+(Number(m.coreStats?.assists ?? m.assists)||0),0);
+  const totalKills = state.matches.reduce((n,m)=>n+(Number(m.coreStats?.kills ?? m.kills)||0),0);
+  const totalDamage = state.matches.reduce((n,m)=>n+(Number(m.modeStats?.CombatScore ?? m.CombatScore)||0),0);
+  const totalObjective = state.matches.reduce((n,m)=>n+(Number(m.modeStats?.objScore ?? m.objScore)||0),0);
+  let totalReps = 0;
+  EXERCISES.filter(e => e.id !== 'plank').forEach(e => totalReps += (state.workout.completed[e.id] || 0));
+  const totalPlank = state.workout.completed.plank || 0;
+  const sessions = (state.workout.sessionLogs || []).length;
+  const gameSeconds = getHistoricalGameSeconds() + (state.gameTimer?.totalSeconds || 0) + getElapsedGameSeconds();
+  const workoutSeconds = (state.workout.totalSeconds || 0) + (state.workout.active ? getElapsedWorkoutSeconds() : 0);
+  const base = [
+    ['ach_1','Arena Specialist','Log 5 matches in THE FINALS',finalsMatches,5,600,'THE FINALS'],
+    ['ach_2','Iron Conditioning','Complete 500 total workout reps',totalReps,500,800,'FITNESS'],
+    ['ach_3','Core of Steel','Accumulate 10 minutes of plank',totalPlank,600,750,'FITNESS'],
+    ['ach_4','Seasoned Competitor','Record 25 career matches',totalMatches,25,1200,'CAREER'],
+    ['ach_5','Champion Mentality','Earn 10 career victories',totalWins,10,1000,'CAREER'],
+    ['ach_6','Centurion','Record 100 career matches',totalMatches,100,2500,'CAREER'],
+    ['ach_7','Five Hundred Club','Record 500 career matches',totalMatches,500,8000,'CAREER'],
+    ['ach_8','Victory Collector','Earn 25 career victories',totalWins,25,2200,'CAREER'],
+    ['ach_9','Rep Machine','Complete 2,500 workout reps',totalReps,2500,2200,'FITNESS'],
+    ['ach_10','Unbreakable Core','Accumulate 60 minutes of plank',totalPlank,3600,2500,'FITNESS'],
+    ['ach_11','Consistent Operator','Finish 25 timed workout sessions',sessions,25,1800,'FITNESS'],
+    ['ach_12','Time Served','Track 10 hours of gaming time',gameSeconds,36000,1800,'TIME'],
+    ['ach_13','Dedicated Athlete','Track 10 hours of workout time',workoutSeconds,36000,2500,'TIME'],
+    ['ach_14','Five Thousand Reps','Complete 5,000 workout reps',totalReps,5000,5000,'FITNESS'],
+    ['ach_15','Grand Champion','Earn 100 career victories',totalWins,100,7000,'CAREER'],
+    ['ach_16','First Steps','Record your first match',totalMatches,1,100,'CAREER'],
+    ['ach_17','Getting Warm','Record 10 career matches',totalMatches,10,300,'CAREER'],
+    ['ach_18','Match Veteran','Record 50 career matches',totalMatches,50,1800,'CAREER'],
+    ['ach_19','Arena Addict','Record 250 career matches',totalMatches,250,5000,'CAREER'],
+    ['ach_20','Finals Regular','Record 25 THE FINALS matches',finalsMatches,25,1200,'THE FINALS'],
+    ['ach_21','Finals Veteran','Record 75 THE FINALS matches',finalsMatches,75,3000,'THE FINALS'],
+    ['ach_22','Finals Legend','Record 150 THE FINALS matches',finalsMatches,150,6000,'THE FINALS'],
+    ['ach_23','First Victory','Win your first match',totalWins,1,150,'CAREER'],
+    ['ach_24','Winning Streak','Earn 5 career victories',totalWins,5,450,'CAREER'],
+    ['ach_25','Double Digits','Earn 20 career victories',totalWins,20,1500,'CAREER'],
+    ['ach_26','Unstoppable','Earn 50 career victories',totalWins,50,4000,'CAREER'],
+    ['ach_27','Comeback Kid','Record 10 losses',totalLosses,10,400,'CAREER'],
+    ['ach_28','Elimination Rookie','Earn 100 eliminations',totalKills,100,500,'THE FINALS'],
+    ['ach_29','Elimination Expert','Earn 500 eliminations',totalKills,500,1800,'THE FINALS'],
+    ['ach_30','Elimination Machine','Earn 1,500 eliminations',totalKills,1500,4500,'THE FINALS'],
+    ['ach_31','Helpful Teammate','Earn 100 assists',totalAssists,100,500,'THE FINALS'],
+    ['ach_32','Team Backbone','Earn 500 assists',totalAssists,500,1800,'THE FINALS'],
+    ['ach_33','Damage Dealer','Deal 100,000 total damage',totalDamage,100000,1200,'THE FINALS'],
+    ['ach_34','Damage Specialist','Deal 500,000 total damage',totalDamage,500000,3500,'THE FINALS'],
+    ['ach_35','Objective Player','Earn 50,000 objective score',totalObjective,50000,1000,'THE FINALS'],
+    ['ach_36','Objective Master','Earn 250,000 objective score',totalObjective,250000,3200,'THE FINALS'],
+    ['ach_37','First 100','Complete 100 workout reps',totalReps,100,200,'FITNESS'],
+    ['ach_38','Ten Thousand Reps','Complete 10,000 workout reps',totalReps,10000,7500,'FITNESS'],
+    ['ach_39','Twenty-Five Thousand','Complete 25,000 workout reps',totalReps,25000,12000,'FITNESS'],
+    ['ach_40','Plank Beginner','Accumulate 5 minutes of plank',totalPlank,300,300,'FITNESS'],
+    ['ach_41','Plank Specialist','Accumulate 30 minutes of plank',totalPlank,1800,1500,'FITNESS'],
+    ['ach_42','Plank Legend','Accumulate 2 hours of plank',totalPlank,7200,5000,'FITNESS'],
+    ['ach_43','Workout Starter','Finish 1 timed workout session',sessions,1,150,'FITNESS'],
+    ['ach_44','Training Habit','Finish 10 timed workout sessions',sessions,10,800,'FITNESS'],
+    ['ach_45','Training Veteran','Finish 50 timed workout sessions',sessions,50,3500,'FITNESS'],
+    ['ach_46','One Hour Online','Track 1 hour of gaming time',gameSeconds,3600,250,'TIME'],
+    ['ach_47','Day in the Arena','Track 24 hours of gaming time',gameSeconds,86400,3500,'TIME'],
+    ['ach_48','One Hour Training','Track 1 hour of workout time',workoutSeconds,3600,250,'TIME'],
+    ['ach_49','Training Marathon','Track 25 hours of workout time',workoutSeconds,90000,5000,'TIME'],
+    ['ach_50','All-Round Operator','Record 100 matches and complete 5,000 reps',Math.min(totalMatches/100,totalReps/5000),1,6000,'CAREER']
+  ];
+  return base.map(([id,title,desc,current,target,xp,category])=>({id,title,desc,current,target,xp,category}));
+}
+
+function syncAchievementUnlocks(achs = getAllCareerAchievements()) {
+  if (!state.achievementUnlocks) state.achievementUnlocks = {};
+  let changed = false;
+  achs.forEach(a => {
+    if (a.current >= a.target && !state.achievementUnlocks[a.id]) {
+      state.achievementUnlocks[a.id] = new Date().toISOString();
+      changed = true;
+    }
+  });
+  if (changed) saveState();
+}
+
+function getTotalCareerXp() {
+  let matchXp = 0;
+  state.matches.forEach(m => matchXp += (m.xp || 0));
+  let contractXp = 0;
+  Object.values(state.claimedContracts).forEach(c => contractXp += (c.xp || 0));
+  const achs = getAllCareerAchievements();
+  syncAchievementUnlocks(achs);
+  const achXp = achs.reduce((sum,a)=>sum+(state.achievementUnlocks[a.id] ? a.xp : 0),0);
+  return matchXp + contractXp + achXp;
+}
+
+function renderGlobalAchievements() {
+  const achs = getAllCareerAchievements();
+  syncAchievementUnlocks(achs);
+  const unlocked = achs.filter(a=>!!state.achievementUnlocks[a.id]).length;
+  const earnedXp = achs.reduce((sum,a)=>sum+(state.achievementUnlocks[a.id]?a.xp:0),0);
+  const countEl = $('globalAchievementCount');
+  if (countEl) countEl.textContent = `${unlocked} / 50 UNLOCKED`;
+  const xpEl = $('achievementXpSummary'); if (xpEl) xpEl.textContent = `${earnedXp.toLocaleString()} Achievement XP Earned`;
+  const grid = $('globalAchievementGrid');
+  if (grid) grid.innerHTML = achs.map(a=>{
+    const date = state.achievementUnlocks[a.id];
+    const done = !!date;
+    const pct = Math.min(100,Math.round(a.current/a.target*100));
+    return `<button type="button" class="achievement-tile ${done?'unlocked':''}" onclick="openAchievementDetail('${a.id}')"><span class="ach-icon">${done?'🏆':'🔒'}</span><span class="ach-name">${a.title}</span><span class="ach-state">${done?'UNLOCKED':`${pct}% COMPLETE`}</span></button>`;
+  }).join('');
+  const oldCount = $('achievementsCountBadge'); if (oldCount) oldCount.textContent = `${unlocked} / 50 UNLOCKED`;
+}
+
+function openAchievementDetail(id) {
+  const a = getAllCareerAchievements().find(x=>x.id===id); if (!a) return;
+  syncAchievementUnlocks([a]);
+  const date = state.achievementUnlocks[id];
+  $('achievementDetailCategory').textContent = `${a.category} ACHIEVEMENT`;
+  $('achievementDetailTitle').textContent = a.title;
+  $('achievementDetailStatus').textContent = date ? '✓ ACHIEVEMENT UNLOCKED' : 'LOCKED • KEEP PROGRESSING';
+  $('achievementDetailIcon').textContent = date ? '🏆' : '🔒';
+  $('achievementDetailDesc').textContent = a.desc;
+  $('achievementDetailProgress').style.width = `${Math.min(100,Math.round(a.current/a.target*100))}%`;
+  $('achievementDetailProgressText').textContent = `${Math.min(a.current,a.target).toLocaleString()} / ${a.target.toLocaleString()} (${Math.min(100,Math.round(a.current/a.target*100))}%)`;
+  $('achievementDetailXp').textContent = `+${a.xp.toLocaleString()} XP`;
+  $('achievementDetailDate').textContent = date ? new Date(date).toLocaleString() : 'Not yet unlocked';
+  $('achievementDetailModal').classList.add('open');
+}
+function closeAchievementDetail(){ $('achievementDetailModal').classList.remove('open'); }
+window.openAchievementDetail = openAchievementDetail;
+window.closeAchievementDetail = closeAchievementDetail;
+
+function getModeAverages(gameCfg, modeKey) {
+  const modeMatches = getGameMatches(gameCfg.id).filter(m => m.mode === modeKey);
+  const n = modeMatches.length;
+  const avgs = {};
+  gameCfg.coreStats.forEach(cs => avgs[cs.id] = '0.0');
+  const modeCfg = gameCfg.modes[modeKey];
+  if (modeCfg && modeCfg.stats) {
+    modeCfg.stats.forEach(s => avgs[s.id] = '0');
+  }
+
+  if (n === 0) return avgs;
+
+  const coreSums = {};
+  gameCfg.coreStats.forEach(cs => coreSums[cs.id] = 0);
+  const modeSums = {};
+  if (modeCfg && modeCfg.stats) {
+    modeCfg.stats.forEach(s => modeSums[s.id] = 0);
+  }
+
+  modeMatches.forEach(m => {
+    gameCfg.coreStats.forEach(cs => {
+      coreSums[cs.id] += (m.coreStats?.[cs.id] ?? m[cs.id] ?? 0);
+    });
+    if (modeCfg && modeCfg.stats) {
+      modeCfg.stats.forEach(s => {
+        modeSums[s.id] += (m.modeStats?.[s.id] || 0);
+      });
+    }
+  });
+
+  gameCfg.coreStats.forEach(cs => avgs[cs.id] = (coreSums[cs.id] / n).toFixed(1));
+  if (modeCfg && modeCfg.stats) {
+    modeCfg.stats.forEach(s => {
+      avgs[s.id] = s.step >= 100 ? Math.round(modeSums[s.id] / n).toLocaleString() : (modeSums[s.id] / n).toFixed(1);
+    });
+  }
+  return avgs;
+}
+
+// ============================================================================
+// 6-MATCH CYCLE & CIRCUIT SWITCHING ENGINE
+// ============================================================================
+// Cycle position 1..6:
+//   1 & 3 -> Odd XC (Tibialis + Calves)
+//   2 & 4 -> Even XC (Bird Dogs + Glute Bridges)
+//   5     -> Full XC Burnout + 30s Plank
+//   6     -> REST GAME (0 exercises; counts XP/stats/contracts; switches Circuit A <-> B after)
+function getXcRotationForMatch(matchNum) {
+  const base = Number(state.rules.xcBaseReps) || 15;
+  const cyclePos = ((matchNum - 1) % 6) + 1;
+  const circuitIdx = Math.floor((matchNum - 1) / 6) % 2;
+  const circuitLabel = circuitIdx === 0 ? 'CIRCUIT A // STANDARD' : 'CIRCUIT B // SWITCHED';
+
+  if (cyclePos === 6) {
+    const nextCircuitLabel = ((circuitIdx + 1) % 2) === 0 ? 'Circuit A' : 'Circuit B';
+    return {
+      key: 'rest',
+      isRest: true,
+      circuitIdx,
+      circuitLabel,
+      type: `REST GAME (6/6) • ${circuitLabel}`,
+      shortLabel: `Next: Match #${matchNum} (REST GAME)`,
+      title: `Match #${matchNum} — REST GAME (Recovery Match)`,
+      desc: `0 exercises assigned! Counts XP, stats & contracts, then switches to ${nextCircuitLabel}.`,
+      bonuses: {}
+    };
+  }
+  if (cyclePos === 5) {
+    return {
+      key: 'fifth',
+      isRest: false,
+      circuitIdx,
+      circuitLabel,
+      type: `BURN MATCH (5/6) • ${circuitLabel}`,
+      shortLabel: `Next: Match #${matchNum} (5/6 Burnout)`,
+      title: `Match #${matchNum} (5/6) — Full XC Runner Burnout [${circuitLabel}]`,
+      desc: 'All lower-leg & hip stabilizers + 30s core plank bonus. Next match is REST.',
+      bonuses: { tibialis: base, calves: base, birdDogs: base, bridges: base, plank: 30 }
+    };
+  }
+  if (cyclePos % 2 === 1) {
+    return {
+      key: 'odd',
+      isRest: false,
+      circuitIdx,
+      circuitLabel,
+      type: `MATCH ${cyclePos}/6 (ODD) • ${circuitLabel}`,
+      shortLabel: `Next: Match #${matchNum} (${cyclePos}/6 Odd)`,
+      title: `Match #${matchNum} (${cyclePos}/6 Odd) — Shin & Ankle [${circuitLabel}]`,
+      desc: 'Focused Tibialis Raises & Calf Raises for XC impact protection.',
+      bonuses: { tibialis: base, calves: base }
+    };
+  }
+  return {
+    key: 'even',
+    isRest: false,
+    circuitIdx,
+    circuitLabel,
+    type: `MATCH ${cyclePos}/6 (EVEN) • ${circuitLabel}`,
+    shortLabel: `Next: Match #${matchNum} (${cyclePos}/6 Even)`,
+    title: `Match #${matchNum} (${cyclePos}/6 Even) — Hip & Core [${circuitLabel}]`,
+    desc: 'Focused Bird Dogs & Glute Bridges for running stride efficiency.',
+    bonuses: { birdDogs: base, bridges: base }
+  };
+}
+
+function getCircuitExerciseMapping(circuitIdx, statId, defaultEx, defaultReps) {
+  if (circuitIdx === 0) {
+    // Circuit A (Standard): Kills -> 2 Push-ups, Objective Score -> 12 Squats/1k
+    return { ex: defaultEx, reps: defaultReps };
+  }
+  // Circuit B (Switched after Rest Game): rotates exercises across stats
+  const switchedMap = {
+    kills:       { ex: 'squats',   reps: 3 },
+    assists:     { ex: 'bridges',  reps: 6 },
+    deaths:      { ex: 'twists',   reps: 5 },
+    revives:     { ex: 'calves',   reps: 5 },
+    roundsWon:   { ex: 'tibialis', reps: 8 },
+    objScore:    { ex: 'pushups',  reps: 8 },
+    CombatScore: { ex: 'dips',     reps: 12 }
+  };
+  return switchedMap[statId] || { ex: defaultEx, reps: defaultReps };
+}
+
+function calculateMatchRewards(gameCfg, formData, globalMatchNum) {
+  const r = state.rules;
+  const modeCfg = gameCfg.modes[formData.mode] || Object.values(gameCfg.modes)[0];
+  const xc = getXcRotationForMatch(globalMatchNum);
+  const fp = syncFreePassState();
+  const skipExercises = xc.isRest || fp.hasFreeGamesLeft;
+
+  const driverStatKey = gameCfg.downtimeDriverStat || gameCfg.coreStats[2]?.id || 'deaths';
+  const driverVal = formData.coreStats[driverStatKey] || 0;
+  let minPerUnit = modeCfg.downtimeMinPerUnit ?? gameCfg.downtimeMinPerUnit;
+  let maxPerUnit = modeCfg.downtimeMaxPerUnit ?? gameCfg.downtimeMaxPerUnit;
+  // Team Deathmatch uses short, rapid respawns: plank is capped at 5 seconds per death.
+  if (String(modeCfg.name || '').toLowerCase().includes('deathmatch') || String(formData.mode).toLowerCase().includes('deathmatch')) {
+    minPerUnit = 3;
+    maxPerUnit = 5;
+  }
+  if (String(modeCfg.name || '').toLowerCase().includes('deathmatch') || String(formData.mode).toLowerCase().includes('deathmatch')) maxPerUnit = Math.min(5, maxPerUnit);
+  const minRespawn = driverVal * minPerUnit;
+  const maxRespawn = driverVal * maxPerUnit;
+  const avgRespawn = Math.round((minRespawn + maxRespawn) / 2);
+
+  let rawXp = 0;
+  const added = {};
+  EXERCISES.forEach(e => added[e.id] = 0);
+
+  gameCfg.coreStats.forEach(cs => {
+    const val = formData.coreStats[cs.id] || 0;
+    rawXp += val * cs.xpPerUnit;
+    if (!skipExercises && cs.ex && added[cs.ex] !== undefined) {
+      const mapped = getCircuitExerciseMapping(xc.circuitIdx, cs.id, cs.ex, cs.repsPerUnit);
+      added[mapped.ex] += val * mapped.reps;
+    }
+  });
+
+  if (formData.result === 'win') rawXp += modeCfg.winXp;
+  if (formData.result === 'draw') rawXp += modeCfg.drawXp;
+  if (formData.teamRank === 1) rawXp += modeCfg.firstPlaceXp;
+  rawXp += Math.floor(avgRespawn / 10) * r.xpDowntimePer10s;
+  if (!skipExercises) {
+    added.plank += maxRespawn;
+  }
+
+  if (modeCfg.stats) {
+    modeCfg.stats.forEach(st => {
+      const val = formData.modeStats[st.id] || 0;
+      if (st.xpPer1000 !== undefined) {
+        rawXp += Math.round((val / 1000) * st.xpPer1000);
+        if (!skipExercises && st.ex && added[st.ex] !== undefined) {
+          const mapped = getCircuitExerciseMapping(xc.circuitIdx, st.id, st.ex, st.repsPer1000);
+          added[mapped.ex] += Math.round((val / 1000) * mapped.reps);
+        }
+      } else {
+        rawXp += val * (st.xpPerUnit || 0);
+        if (!skipExercises && st.ex && added[st.ex] !== undefined) {
+          const mapped = getCircuitExerciseMapping(xc.circuitIdx, st.id, st.ex, st.repsPerUnit || 0);
+          added[mapped.ex] += val * mapped.reps;
+        }
+      }
+    });
+  }
+
+  const xp = Math.round(rawXp * (gameCfg.xpScaleMultiplier || 1.0) * (r.globalXpMultiplier || 1.0));
+  if (!skipExercises) {
+    Object.entries(xc.bonuses).forEach(([exId, amount]) => {
+      added[exId] = (added[exId] || 0) + amount;
+    });
+  }
+
+  return { xp, added, xc, minRespawn, maxRespawn, freePassApplied: fp.hasFreeGamesLeft };
+}
+
+// ============================================================================
+// 5. UI RENDERING & NAVIGATION
+// ============================================================================
+const $ = id => document.getElementById(id);
+const escapeHtml = value => String(value ?? '').replace(/[&<>\"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
+
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function formatTime(totalSec) {
+  const s = Math.max(0, Math.floor(totalSec));
+  const hrs = String(Math.floor(s / 3600)).padStart(2, '0');
+  const mins = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const secs = String(s % 60).padStart(2, '0');
+  return `${hrs}:${mins}:${secs}`;
+}
+
+function selectGameAndOpen(gameId) {
+  if (!GAMES_REGISTRY[gameId]) return;
+  state.activeGameId = gameId;
+  saveState();
+  applyGameTheme(getActiveGame());
+  syncGameNavigation();
+  initModeSelect();
+  switchScreen('home');
+  showToast(`Launched ${GAMES_REGISTRY[gameId].name}`);
+}
+
+function syncGameNavigation() {
+  const labels = {home:'Dashboard',record:'Record',contracts:'Contracts / Achievements',workout:'Workout',history:'History'};
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    const screen = btn.dataset.screen;
+    if (labels[screen]) btn.textContent = labels[screen];
+    btn.style.display = '';
+  });
+}
+
+function updateGlobalHeader() {
+  const gameCfg = getActiveGame();
+  applyGameTheme(gameCfg);
+  const totalXp = getTotalCareerXp();
+  const rank = getCareerRankInfo(totalXp);
+  $('headerBrandTitle').innerHTML = `OPERATOR HUB <span>//</span> ${gameCfg.name}`;
+  $('headerRankBadge').textContent = `${rank.label} • ${totalXp.toLocaleString()} XP`;
+}
+
+function switchScreen(screenName) {
+  try { updateGlobalHeader(); } catch (err) { console.error('Header refresh failed:', err); }
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.screen === screenName || btn.dataset.hogScreen === screenName);
+  });
+  document.querySelectorAll('.screen').forEach(sec => sec.classList.toggle('active', sec.id === `screen-${screenName}`));
+  if (screenName === 'launcher') renderLauncherScreen();
+  if (screenName === 'home') renderHomeScreen();
+  if (screenName === 'record') renderRecordScreen();
+  if (screenName === 'contracts') renderContractsScreen();
+  if (screenName === 'globalxp') renderGlobalAchievements();
+  if (screenName === 'workout') renderWorkoutScreen();
+  if (screenName === 'history') renderHistoryScreen();
+}
+
+// --- SCREEN 0: GAME LAUNCHER (THE FINALS) ---
+function renderLauncherScreenCore() {
+  const totalXp = getTotalCareerXp();
+  const rank = getCareerRankInfo(totalXp);
+
+  $('globalCircuitLabel').textContent = rank.circuit;
+  $('globalCircuitLabel').style.color = rank.color;
+  $('globalRankTitle').textContent = rank.label;
+  $('globalXpBar').style.width = `${rank.pct}%`;
+  $('globalXpProgressText').textContent = rank.isMax
+    ? 'MAX CAREER RANK REACHED'
+    : `${rank.xpIntoTier.toLocaleString()} / ${rank.stepXp.toLocaleString()} XP to ${rank.nextLabel}`;
+  $('globalTotalXpText').textContent = `${totalXp.toLocaleString()} Total Career XP`;
+
+  $('globalMatchesCount').textContent = `${state.matches.length} MATCHES`;
+  let totalContracts = 0, doneContracts = 0;
+  Object.values(GAMES_REGISTRY).forEach(g => {
+    g.contracts.forEach(c => {
+      totalContracts++;
+      if (state.claimedContracts[c.id] || getContractProgress(g.id, c).completed) doneContracts++;
+    });
+  });
+  $('globalContractsDone').textContent = `${doneContracts} / ${totalContracts} Contracts Completed`;
+
+  let repsEarned = 0, repsDone = 0;
+  EXERCISES.filter(e => e.id !== 'plank').forEach(e => {
+    repsEarned += state.workout.earned[e.id] || 0;
+    repsDone += state.workout.completed[e.id] || 0;
+  });
+  const repsLeft = Math.max(0, repsEarned - repsDone);
+  const plankLeft = Math.max(0, (state.workout.earned.plank || 0) - (state.workout.completed.plank || 0));
+  $('globalRepsRemaining').textContent = `${repsLeft} REPS LEFT`;
+  $('globalPlankRemaining').textContent = `${formatTime(plankLeft)} Plank Left`;
+
+  const fp = syncFreePassState();
+  const fpBox = $('globalFreePassBox');
+  $('globalPassTokensBadge').textContent = `${fp.passesRemainingMonth} / 2 LEFT`;
+  if (fp.isActiveToday) {
+    fpBox.classList.add('active-pass');
+    $('globalPassStatusText').style.color = 'var(--green)';
+    $('globalPassStatusText').textContent = fp.hasFreeGamesLeft
+      ? `${fp.gamesRemainingToday} / 10 FREE GAMES`
+      : '0 / 10 LEFT TODAY';
+    $('globalPassSubText').textContent = 'Expires at midnight';
+    $('btnActivatePassLauncher').style.display = 'none';
+  } else {
+    fpBox.classList.remove('active-pass');
+    $('globalPassStatusText').style.color = 'var(--text)';
+    $('globalPassStatusText').textContent = fp.passesRemainingMonth > 0 ? 'PASS AVAILABLE' : '0 PASSES LEFT';
+    $('globalPassSubText').textContent = '10 exercise-free games / 1 day';
+    $('btnActivatePassLauncher').style.display = 'inline-block';
+    $('btnActivatePassLauncher').disabled = fp.passesRemainingMonth <= 0;
+  }
+
+  const gamesList = Object.values(GAMES_REGISTRY);
+  $('gameLauncherGrid').innerHTML = gamesList.map(g => {
+    const gMatches = getGameMatches(g.id);
+    const gWins = gMatches.filter(m => m.result === 'win').length;
+    const gWinRate = gMatches.length ? ((gWins / gMatches.length) * 100).toFixed(1) : '0.0';
+    const gXp = getGameTotalXp(g.id);
+    const gRank = getGameRankInfo(g.id, gXp);
+
+    const c0 = g.coreStats[0];
+    const c2 = g.coreStats[2];
+    let sum0 = 0, sum2 = 0;
+    gMatches.forEach(m => {
+      sum0 += (m.coreStats?.[c0.id] ?? m[c0.id] ?? 0);
+      sum2 += (m.coreStats?.[c2.id] ?? m[c2.id] ?? 0);
+    });
+    const kdrVal = sum2 > 0 ? (sum0 / sum2).toFixed(2) : sum0.toFixed(2);
+
+    const totalAllMatches = state.matches.length || 1;
+    const matchRatio = gMatches.length / totalAllMatches;
+    const gameWorkoutSec = Math.round((state.workout.totalSeconds || 0) * matchRatio);
+    const gamePlankSec = Math.round((state.workout.completed.plank || 0) * matchRatio);
+
+    let gameTotalReps = 0;
+    EXERCISES.filter(e => e.id !== 'plank').forEach(e => {
+      const eDone = state.workout.completed[e.id] || 0;
+      gameTotalReps += Math.round(eDone * matchRatio);
+    });
+
+    const isSelected = state.activeGameId === g.id;
+
+    return `
+      <button type="button" class="game-widget-btn" style="--w-color:${g.themeColor};${isSelected ? `border-color:${g.themeColor}` : ''}" onclick="selectGameAndOpen('${g.id}')">
+        <div class="game-widget-top">
+          <div>
+            <div class="game-widget-title" style="color:${g.themeColor}">${g.name}</div>
+            <div class="game-widget-sub">${g.genre} • ${gMatches.length} Matches</div>
+          </div>
+          <span class="badge" style="border-color:${g.themeColor};color:${g.themeColor}">
+            ${gRank.label}
+          </span>
+        </div>
+
+        <div class="game-widget-stats">
+          <div class="gw-stat-item">
+            <span class="gw-stat-label">KDR</span>
+            <span class="gw-stat-val" style="color:${g.themeColor}">${kdrVal}</span>
+          </div>
+          <div class="gw-stat-item">
+            <span class="gw-stat-label">Average Win %</span>
+            <span class="gw-stat-val" style="color:var(--green)">${gWinRate}%</span>
+          </div>
+          <div class="gw-stat-item">
+            <span class="gw-stat-label">Total Reps</span>
+            <span class="gw-stat-val">${gameTotalReps}</span>
+          </div>
+          <div class="gw-stat-item">
+            <span class="gw-stat-label">Total Time Planked</span>
+            <span class="gw-stat-val" style="color:var(--cyan)">${formatTime(gamePlankSec)}</span>
+          </div>
+          <div class="gw-stat-item" style="grid-column: span 2;">
+            <span class="gw-stat-label">Total Time Worked Out</span>
+            <span class="gw-stat-val" style="color:var(--amber)">${formatTime(gameWorkoutSec)}</span>
+          </div>
+        </div>
+
+        <div class="game-widget-footer">
+          <span style="color:var(--muted)">Game XP: <strong style="color:var(--text)">${gXp.toLocaleString()} XP</strong></span>
+          <span style="color:${gRank.color};font-weight:800">${gRank.circuit.split('//')[1]?.trim() || gRank.label}</span>
+        </div>
+      </button>
+    `;
+  }).join('');
+  const finalsReps = EXERCISES.filter(e=>e.id!=='plank').reduce((sum,e)=>sum+Math.max(0,(state.workout.earned[e.id]||0)-(state.workout.completed[e.id]||0)),0);
+  const finalsPlank = Math.max(0,(state.workout.earned.plank||0)-(state.workout.completed.plank||0));
+  const finalsOpenCategories = EXERCISES.filter(e => (state.workout.earned[e.id]||0) > (state.workout.completed[e.id]||0)).length;
+  const combinedOpenItems = finalsOpenCategories;
+  const overview = $('combinedTrainingText');
+  if (overview) overview.textContent = `THE FINALS: ${finalsReps.toLocaleString()} reps + ${formatTime(finalsPlank)} plank remaining across ${combinedOpenItems} exercise categories.`;
+}
+
+// Keep the THE FINALS Hub usable even if a secondary stat or saved-data field has
+// an unexpected shape. The normal detailed card is attempted first; a simple
+// THE FINALS card is rendered as a safe fallback instead of a blank hub.
+function renderLauncherScreen() {
+  try {
+    renderLauncherScreenCore();
+  } catch (err) {
+    console.error('THE FINALS Hub render recovered from an error:', err);
+    const grid = $('gameLauncherGrid');
+    if (grid) {
+      grid.innerHTML = `<button type="button" class="game-widget-btn" style="--w-color:#ff2e38;border-color:#ff2e38" onclick="selectGameAndOpen('the_finals')"><div class="game-widget-top"><div><div class="game-widget-title" style="color:#ff2e38">THE FINALS</div><div class="game-widget-sub">3v3v3 Arena Cashout FPS</div></div><span class="badge">ACTIVE GAME</span></div><div class="game-widget-footer"><span>Open THE FINALS dashboard &amp; record matches</span><strong>OPEN →</strong></div></button>`;
+    }
+    const launcher = $('screen-launcher');
+    if (launcher && !$('launcherRenderWarning')) {
+      const warning = document.createElement('div');
+      warning.id = 'launcherRenderWarning';
+      warning.className = 'sub-val';
+      warning.style.cssText = 'margin-top:8px;color:#ffb84d';
+      warning.textContent = 'Some overview statistics could not load, but THE FINALS is still available. Export a backup before making further changes.';
+      launcher.appendChild(warning);
+    }
+  }
+}
+
+// --- SCREEN 1: ACTIVE GAME DASHBOARD ---
+function renderHomeScreen() {
+  const gameCfg = getActiveGame();
+  const gMatches = getGameMatches(gameCfg.id);
+  const nextGameMatchNum = gMatches.length + 1;
+  const nextGlobalMatchNum = state.matches.length + 1;
+
+  const nextXc = getXcRotationForMatch(nextGlobalMatchNum);
+  const fp = syncFreePassState();
+
+  const homePassBtn = $('btnHomeFreePass');
+  if (fp.isActiveToday) {
+    homePassBtn.textContent = `Free Pass Active: ${fp.gamesRemainingToday}/10 Left`;
+    homePassBtn.style.borderColor = 'var(--green)';
+    homePassBtn.style.color = 'var(--green)';
+  } else {
+    homePassBtn.textContent = `1-Day Free Pass (${fp.passesRemainingMonth}/2)`;
+    homePassBtn.style.borderColor = 'var(--cyan)';
+    homePassBtn.style.color = 'var(--cyan)';
+    homePassBtn.disabled = fp.passesRemainingMonth <= 0;
+  }
+
+  $('homeActiveGameKicker').textContent = `${gameCfg.name} // MATCH #${nextGameMatchNum} READY (${nextXc.circuitLabel})`;
+  $('homeActiveGameKicker').style.color = gameCfg.themeColor;
+
+  const cyclePosition = ((nextGlobalMatchNum - 1) % 6) + 1;
+  const circuitName = nextXc.circuitIdx === 0 ? 'CIRCUIT A' : 'CIRCUIT B';
+  $('homeXcCircuitBadge').textContent = `${circuitName} • MATCH ${cyclePosition}/6`;
+  const patternSteps = [
+    ['1 / 6', 'Shin + Ankle'],
+    ['2 / 6', 'Hip + Core'],
+    ['3 / 6', 'Shin + Ankle'],
+    ['4 / 6', 'Hip + Core'],
+    ['5 / 6', 'Full XC Burn'],
+    ['6 / 6', 'Rest + Switch']
+  ];
+  $('homeXcPattern').innerHTML = patternSteps.map((step, index) => `
+    <div class="xc-pattern-step ${index + 1 === cyclePosition ? 'current' : ''}">
+      <strong>${step[0]}</strong><span>${step[1]}</span>
+    </div>
+  `).join('');
+  $('btnStartRecording').textContent = fp.hasFreeGamesLeft
+    ? `RECORD FREE PASS MATCH #${nextGameMatchNum}`
+    : (nextXc.isRest ? `RECORD REST MATCH #${nextGameMatchNum}` : `RECORD ${gameCfg.name} MATCH #${nextGameMatchNum}`);
+
+  const globalXp = getTotalCareerXp();
+  const globalRank = getCareerRankInfo(globalXp);
+  const gameXp = getGameTotalXp(gameCfg.id);
+  const gameRank = getGameRankInfo(gameCfg.id, gameXp);
+
+  $('statGameRankKicker').textContent = `${gameCfg.name} Rank`;
+  $('statRank').textContent = gameRank.label;
+  $('statXpBar').style.width = `${gameRank.pct}%`;
+  $('statXpDetail').textContent = `${gameRank.xpIntoTier.toLocaleString()} / ${gameRank.stepXp.toLocaleString()} XP`;
+  $('statGlobalRankNote').textContent = `Career: ${globalRank.label}`;
+  $('statNextRankBadge').textContent = gameRank.isMax ? 'MAX RANK' : `${gameRank.xpRemaining.toLocaleString()} XP TO ${gameRank.nextLabel}`;
+
+  const c0 = gameCfg.coreStats[0];
+  const c1 = gameCfg.coreStats[1];
+  const c2 = gameCfg.coreStats[2];
+  let sum0 = 0, sum1 = 0, sum2 = 0, wins = 0, losses = 0, draws = 0;
+  const modeCounts = {};
+
+  gMatches.forEach(m => {
+    sum0 += (m.coreStats?.[c0.id] ?? m[c0.id] ?? 0);
+    sum1 += (m.coreStats?.[c1.id] ?? m[c1.id] ?? 0);
+    sum2 += (m.coreStats?.[c2.id] ?? m[c2.id] ?? 0);
+    if (m.result === 'win') wins++;
+    else if (m.result === 'loss') losses++;
+    else draws++;
+    modeCounts[m.modeName] = (modeCounts[m.modeName] || 0) + 1;
+  });
+
+  const count = gMatches.length;
+  const ratio = sum2 > 0 ? (sum0 / sum2) : sum0;
+  $('statPerfTitle').textContent = `KDR (${c0.label} / ${c2.label})`;
+  $('statPerfTopRight').textContent = `${sum0} ${c0.label} / ${sum2} ${c2.label}`;
+  $('statKdr').textContent = ratio.toFixed(2);
+  $('statAvgKad').textContent = count > 0
+    ? `Avg: ${(sum0/count).toFixed(1)} / ${(sum1/count).toFixed(1)} / ${(sum2/count).toFixed(1)}`
+    : 'Avg: 0.0 / 0.0 / 0.0';
+  $('statGameMatchesMeta').textContent = `${count} Played`;
+
+  const winRate = count > 0 ? ((wins / count) * 100).toFixed(1) : '0.0';
+  const contractsDone = gameCfg.contracts.filter(c => state.claimedContracts[c.id] || getContractProgress(gameCfg.id, c).completed).length;
+  $('statWinRateTop').textContent = `${winRate}% WIN RATE`;
+  $('statContractsSummary').innerHTML = `${contractsDone} / ${gameCfg.contracts.length} <span style="font-size:14px;color:var(--muted);font-weight:700">CONTRACTS</span>`;
+  $('statWld').textContent = `${wins}W • ${losses}L • ${draws}D`;
+
+  let topMode = 'No mode yet', topModeCount = 0;
+  Object.entries(modeCounts).forEach(([name, c]) => {
+    if (c > topModeCount) { topModeCount = c; topMode = name; }
+  });
+  $('statFavMode').textContent = topMode;
+
+  let repsEarned = 0, repsDone = 0;
+  EXERCISES.filter(e => e.id !== 'plank').forEach(e => {
+    repsEarned += state.workout.earned[e.id] || 0;
+    repsDone += state.workout.completed[e.id] || 0;
+  });
+  const repsLeft = Math.max(0, repsEarned - repsDone);
+  const plankEarned = state.workout.earned.plank || 0;
+  const plankDone = state.workout.completed.plank || 0;
+  const plankLeft = Math.max(0, plankEarned - plankDone);
+
+  $('statRemaining').innerHTML = `${repsLeft} <span style="font-size:14px;color:var(--muted)">REPS</span>`;
+  $('statPlankRemaining').textContent = `${formatTime(plankLeft)} Plank left`;
+  $('statCompletedReps').textContent = repsDone;
+  $('statTotalRepsEarned').textContent = `Of ${repsEarned} total earned`;
+  $('statTimePlanked').textContent = formatTime(plankDone);
+  $('statPlankEarnedMeta').textContent = `Of ${formatTime(plankEarned)} earned`;
+  $('statWorkoutTime').textContent = formatTime(state.workout.totalSeconds);
+
+  const avgSec = state.matches.length > 0 ? Math.round(state.workout.totalSeconds / state.matches.length) : 0;
+  $('statAvgSession').textContent = `Avg: ${String(Math.floor(avgSec / 60)).padStart(2, '0')}:${String(avgSec % 60).padStart(2, '0')} / match`;
+}
+
+// --- SCREEN 2: RECORD ---
+function initModeSelect() {
+  const gameCfg = getActiveGame();
+  const sel = $('recMode');
+  sel.innerHTML = Object.entries(gameCfg.modes)
+    .map(([key, cfg]) => `<option value="${key}">${cfg.name}</option>`)
+    .join('');
+  sel.onchange = () => {
+    renderRecordStatBoxes();
+    updateLivePreview();
+  };
+}
+
+function renderRecordStatBoxes() {
+  const gameCfg = getActiveGame();
+  const modeKey = $('recMode').value || Object.keys(gameCfg.modes)[0];
+  const modeCfg = gameCfg.modes[modeKey] || Object.values(gameCfg.modes)[0];
+  const avgs = getModeAverages(gameCfg, modeKey);
+  const modeCount = getGameMatches(gameCfg.id).filter(m => m.mode === modeKey).length;
+  $('recModeAvgBadge').textContent = `${modeCfg.name.toUpperCase()} AVERAGES (${modeCount} MATCHES)`;
+
+  const currentVals = {};
+  document.querySelectorAll('.rec-stat-input').forEach(inp => {
+    currentVals[inp.dataset.statId] = Number(inp.value) || 0;
+  });
+
+  const allStats = [
+    ...gameCfg.coreStats.map(cs => ({ ...cs, avg: avgs[cs.id] })),
+    ...(modeCfg.stats || []).map(s => ({ ...s, avg: avgs[s.id] }))
+  ];
+
+  $('recordStatCards').innerHTML = allStats.map(st => {
+    const val = currentVals[st.id] || 0;
+    return `
+      <div class="stat-box">
+        <div class="stat-box-header">
+          <span class="stat-box-title">${st.label}</span>
+          <span class="stat-box-avg">Avg: ${st.avg}</span>
+        </div>
+        <div class="stepper-row">
+          <button type="button" class="step-btn" onclick="adjustRecordStat('${st.id}', -${st.step})">-${st.step}</button>
+          <input type="number" min="0" step="${st.step}" value="${val}" data-stat-id="${st.id}" class="stepper-input rec-stat-input">
+          <button type="button" class="step-btn" onclick="adjustRecordStat('${st.id}', ${st.step})">+${st.step}</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.querySelectorAll('.rec-stat-input').forEach(inp => {
+    inp.addEventListener('input', updateLivePreview);
+  });
+}
+
+window.adjustRecordStat = function(statId, delta) {
+  const inp = document.querySelector(`.rec-stat-input[data-stat-id="${statId}"]`);
+  if (!inp) return;
+  const next = Math.max(0, (Number(inp.value) || 0) + delta);
+  inp.value = next;
+  updateLivePreview();
+};
+
+function gatherRecordForm() {
+  const gameCfg = getActiveGame();
+  const modeKey = $('recMode').value || Object.keys(gameCfg.modes)[0];
+  const modeCfg = gameCfg.modes[modeKey] || Object.values(gameCfg.modes)[0];
+  const values = {};
+  document.querySelectorAll('.rec-stat-input').forEach(inp => {
+    values[inp.dataset.statId] = Math.max(0, Math.floor(Number(inp.value) || 0));
+  });
+
+  const coreStats = {};
+  gameCfg.coreStats.forEach(cs => coreStats[cs.id] = values[cs.id] || 0);
+
+  const modeStats = {};
+  if (modeCfg.stats) {
+    modeCfg.stats.forEach(s => modeStats[s.id] = values[s.id] || 0);
+  }
+
+  return {
+    mode: modeKey,
+    result: $('recResult').value,
+    teamRank: Number($('recTeamRank').value) || 4,
+    coreStats,
+    modeStats
+  };
+}
+
+function updateLivePreview() {
+  const gameCfg = getActiveGame();
+  const nextGlobalNum = state.matches.length + 1;
+  const form = gatherRecordForm();
+  const { xp, added, xc, minRespawn, maxRespawn, freePassApplied } = calculateMatchRewards(gameCfg, form, nextGlobalNum);
+  const fp = syncFreePassState();
+
+  const fpBadge = $('recFreePassBadge');
+  if (fp.isActiveToday) {
+    fpBadge.style.display = 'inline-block';
+    fpBadge.textContent = `FREE PASS (${fp.gamesRemainingToday}/10 LEFT)`;
+  } else {
+    fpBadge.style.display = 'none';
+  }
+
+  $('recCircuitBadge').textContent = xc.isRest ? 'REST GAME (6/6)' : xc.circuitLabel;
+  $('prevXp').textContent = `+${xp.toLocaleString()} XP`;
+  $('prevDowntimeLabel').textContent = gameCfg.downtimeLabel;
+  $('prevRespawnRange').textContent = `${minRespawn}s - ${maxRespawn}s`;
+  $('prevXcNote').textContent = freePassApplied
+    ? `1-Day Free Pass Active (${fp.gamesRemainingToday}/10 games left today)`
+    : xc.title;
+
+  if (freePassApplied) {
+    $('prevExerciseList').innerHTML = `
+      <div style="background:rgba(56,224,140,0.12);border:1px solid var(--green);border-radius:8px;padding:12px;color:var(--green);font-weight:800;line-height:1.45">
+        1-DAY FREE PASS ACTIVE — 0 EXERCISES<br>
+        <span style="font-size:11px;color:var(--text);font-weight:600">You have ${fp.gamesRemainingToday} free game(s) remaining today. Unused games expire at midnight. XP, KDR &amp; Contracts still count!</span>
+      </div>`;
+    return;
+  }
+
+  if (xc.isRest) {
+    $('prevExerciseList').innerHTML = `
+      <div style="background:rgba(56,224,140,0.12);border:1px solid var(--green);border-radius:8px;padding:12px;color:var(--green);font-weight:800;line-height:1.45">
+        REST GAME — RECOVERY MATCH (0 EXERCISES)<br>
+        <span style="font-size:11px;color:var(--text);font-weight:600">This match counts toward XP, KDR, and Contracts with zero exercises assigned, and switches your exercise circuit for the next 5 matches.</span>
+      </div>`;
+    return;
+  }
+
+  const items = EXERCISES.filter(e => added[e.id] > 0).map(e => {
+    const isXc = xc.bonuses[e.id] ? ' <span style="color:var(--cyan)">[XC]</span>' : '';
+    const extraNote = e.id === 'plank' ? ' <span style="color:var(--amber)">(Max Est.)</span>' : '';
+    return `<div style="display:flex;justify-content:space-between;background:#0e1015;padding:6px 9px;border-radius:6px;border:1px solid #222630">
+      <span>${e.name}${isXc}${extraNote}</span>
+      <strong style="color:var(--accent)">+${added[e.id]} ${e.unit}</strong>
+    </div>`;
+  });
+  $('prevExerciseList').innerHTML = items.length ? items.join('') : '<div class="sub-val">Use the + / - buttons to enter match stats.</div>';
+}
+
+function renderRecordScreen() {
+  updateGameTimerUI();
+  const gameCfg = getActiveGame();
+  if (!$('recMode').options.length) initModeSelect();
+  const nextGameNum = getGameMatches(gameCfg.id).length + 1;
+  const nextGlobalNum = state.matches.length + 1;
+  const nextXc = getXcRotationForMatch(nextGlobalNum);
+  const fp = syncFreePassState();
+
+  $('recGameLabel').textContent = gameCfg.name;
+  if ($('recMatchDuration')) $('recMatchDuration').value = '';
+  $('recMatchNum').textContent = nextGameNum;
+  $('btnSubmitMatch').innerHTML = fp.hasFreeGamesLeft
+    ? `SUBMIT FREE PASS MATCH #<span id="btnSubmitNum">${nextGameNum}</span> (0 EXERCISES)`
+    : (nextXc.isRest
+        ? `SUBMIT REST MATCH #<span id="btnSubmitNum">${nextGameNum}</span> (0 EXERCISES)`
+        : `SUBMIT MATCH #<span id="btnSubmitNum">${nextGameNum}</span> &amp; START WORKOUT`);
+  renderRecordStatBoxes();
+  updateLivePreview();
+}
+
+function clearRecordForm() {
+  document.querySelectorAll('.rec-stat-input').forEach(inp => inp.value = 0);
+  updateLivePreview();
+}
+
+
+function parseMatchDuration(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return 0;
+  const parts = raw.split(':').map(x => x.trim());
+  if (parts.length === 2 && parts.every(x => /^\d+$/.test(x)) && Number(parts[1]) < 60) return Number(parts[0]) * 60 + Number(parts[1]);
+  if (parts.length === 3 && parts.every(x => /^\d+$/.test(x)) && Number(parts[1]) < 60 && Number(parts[2]) < 60) return Number(parts[0]) * 3600 + Number(parts[1]) * 60 + Number(parts[2]);
+  return 0;
+}
+
+function submitMatch() {
+  const gameCfg = getActiveGame();
+  const oldCareerRank = getCareerRankInfo(getTotalCareerXp());
+  const oldGameRank = getGameRankInfo(gameCfg.id, getGameTotalXp(gameCfg.id));
+  const globalMatchNum = state.matches.length + 1;
+  const gameMatchNum = getGameMatches(gameCfg.id).length + 1;
+  const form = gatherRecordForm();
+  const { xp, added, xc, minRespawn, maxRespawn, freePassApplied } = calculateMatchRewards(gameCfg, form, globalMatchNum);
+
+  const modeCfg = gameCfg.modes[form.mode] || Object.values(gameCfg.modes)[0];
+  const manualMatchDuration = parseMatchDuration($('recMatchDuration')?.value);
+  const coreSummary = gameCfg.coreStats
+    .map(cs => `${form.coreStats[cs.id] || 0} ${cs.label[0]}`)
+    .join(' / ');
+
+  const rawStatSummary = modeCfg.stats
+    ? modeCfg.stats.filter(s => (form.modeStats[s.id] || 0) > 0)
+        .map(s => `${s.label}: ${form.modeStats[s.id].toLocaleString()}`)
+        .join(', ') || 'None'
+    : 'None';
+
+  let taggedSummary = rawStatSummary;
+  if (freePassApplied) taggedSummary += ' [FREE PASS]';
+  else if (xc.isRest) taggedSummary += ' [REST]';
+
+  state.matches.push({
+    num: globalMatchNum,
+    gameMatchNum,
+    gameId: gameCfg.id,
+    gameName: gameCfg.name,
+    mode: form.mode,
+    modeName: modeCfg.name,
+    result: form.result,
+    teamRank: form.teamRank,
+    kills: form.coreStats.kills || 0,
+    assists: form.coreStats.assists || 0,
+    deaths: form.coreStats.deaths || 0,
+    coreStats: form.coreStats,
+    coreSummary,
+    modeStats: form.modeStats,
+    statSummary: taggedSummary,
+    minRespawn,
+    maxRespawn,
+    xp,
+    ...(manualMatchDuration > 0 ? { durationSeconds: manualMatchDuration, durationSource: 'user-entered exact match time' } : {}),
+    timestamp: new Date().toISOString()
+  });
+
+  if (freePassApplied) {
+    state.freePass.gamesUsedToday = (state.freePass.gamesUsedToday || 0) + 1;
+  }
+
+  const noWorkoutAdded = xc.isRest || freePassApplied;
+  if (!noWorkoutAdded) {
+    EXERCISES.forEach(e => {
+      state.workout.earned[e.id] = (state.workout.earned[e.id] || 0) + (added[e.id] || 0);
+    });
+  }
+  state.lastXcRotation = xc;
+
+  const contractBonusXp = evaluateAndAwardContracts(gameCfg.id);
+  const weeklyBonusXp = evaluateAndAwardWeeklyChallenges();
+
+  if (!noWorkoutAdded && !state.workout.active) {
+    state.workout.currentSessionEntries = [];
+    state.workout.active = true;
+    state.workout.paused = false;
+    state.workout.elapsedBeforePause = 0;
+    state.workout.startTimestamp = Date.now();
+  }
+
+  saveState();
+  clearRecordForm();
+  const fpAfter = syncFreePassState();
+  const baseMsg = freePassApplied
+    ? `Free Pass Match #${gameMatchNum} saved (+${xp} XP • ${fpAfter.gamesRemainingToday}/10 free games left today)!`
+    : (xc.isRest
+        ? `Rest Match #${gameMatchNum} saved (+${xp} XP • 0 Exercises • Circuit Switched)!`
+        : `Match #${gameMatchNum} saved (+${xp} XP). Timer started!`);
+  const totalEarnedMsg = `${baseMsg}${contractBonusXp > 0 ? ` +${contractBonusXp} Contract Bonus XP!` : ''}${weeklyBonusXp > 0 ? ` +${weeklyBonusXp} Weekly XP!` : ''}`;
+  showToast(totalEarnedMsg);
+  switchScreen(noWorkoutAdded ? 'home' : 'workout');
+  const newCareerRank = getCareerRankInfo(getTotalCareerXp());
+  const newGameRank = getGameRankInfo(gameCfg.id, getGameTotalXp(gameCfg.id));
+  if (newCareerRank.label !== oldCareerRank.label || newGameRank.label !== oldGameRank.label) {
+    celebrateRankUp(oldCareerRank, newCareerRank, oldGameRank, newGameRank);
+  }
+}
+
+// --- SCREEN 3: CONTRACTS & ACHIEVEMENTS ---
+let pendingSponsorTeam = null;
+function openSponsorInfo(team) {
+  if (state.sponsorContract?.signedTeam) return showToast('Your sponsor contract is already signed.');
+  const info = FINALS_SPONSOR_INFO[team];
+  if (!info) return;
+  pendingSponsorTeam = team;
+  $('sponsorInfoTitle').textContent = `${team} // SPONSOR PROFILE`;
+  $('sponsorInfoTagline').textContent = info.tagline;
+  $('sponsorInfoBlurb').textContent = info.blurb;
+  $('sponsorInfoSupport').textContent = `THEY SUPPORT: ${info.support}`;
+  $('sponsorInfoModal').classList.add('open');
+}
+function closeSponsorInfo(){ $('sponsorInfoModal').classList.remove('open'); pendingSponsorTeam = null; }
+function signSponsorTeam(team) {
+  if (state.sponsorContract?.signedTeam) return showToast('Your sponsor contract is already signed.');
+  if (!FINALS_SPONSOR_CHAINS[team]) return;
+  const signedAt = new Date().toISOString();
+  state.sponsorContract = { signedTeam:team, stage:0, signedAt, stageStartedAt:signedAt };
+  saveState(); closeSponsorInfo(); renderContractsScreen();
+  showToast(`Signed with ${team}. All other sponsors rejected.`);
+}
+window.signSponsorTeam = signSponsorTeam;
+window.openSponsorInfo = openSponsorInfo;
+window.closeSponsorInfo = closeSponsorInfo;
+
+function renderContractsScreen() {
+  const gameCfg = getActiveGame();
+  $('contractsGameName').textContent = gameCfg.name;
+  const newlyAwarded = evaluateAndAwardContracts(gameCfg.id);
+  const weeklyAwarded = evaluateAndAwardWeeklyChallenges();
+  if (newlyAwarded > 0 || weeklyAwarded > 0) saveState();
+
+  if (gameCfg.id === 'the_finals') {
+    const signed = state.sponsorContract?.signedTeam || null;
+    const teams = Object.keys(FINALS_SPONSOR_CHAINS);
+    const teamHtml = signed
+      ? `<div class="contract-card done"><strong>CONTRACT SIGNED: ${signed}</strong><div class="sub-val">${FINALS_SPONSOR_INFO[signed].blurb} The other five sponsors have been rejected.</div></div>`
+      : `<div class="contract-card"><strong>CHOOSE YOUR SPONSOR</strong><div class="sub-val">Select a team to read its sponsor profile, benefits, and contract focus before signing. Your choice is permanent for this career.</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:6px">${teams.map(t=>`<button type="button" onclick="openSponsorInfo('${t}')">${t} — View Offer</button>`).join('')}</div></div>`;
+    const stages = signed ? FINALS_SPONSOR_CHAINS[signed] : [];
+    const activeStage = Number(state.sponsorContract?.stage)||0;
+    const stageHtml = signed ? stages.map((quests,si)=>{
+      const stageDone = si < activeStage;
+      const stageActive = si === activeStage;
+      const rows = quests.map(q=>{
+        const current = stageDone ? q.target : (stageActive ? getSponsorMetric(signed,q.metric) : 0);
+        const done = stageDone || current >= q.target;
+        const pct = Math.min(100,Math.round(current/q.target*100));
+        return `<div style="padding:7px 8px;border:1px solid var(--border);border-radius:7px;background:#11141b"><div style="display:flex;justify-content:space-between;gap:8px"><strong style="font-size:11px">${q.title}</strong><span style="font-size:10px;font-weight:900;color:${done?'var(--green)':'var(--muted)'}">${done?'✓ DONE':'IN PROGRESS'}</span></div><div class="sub-val">${q.desc}</div><div class="bar-bg" style="height:5px;margin:5px 0"><div class="bar-fill" style="width:${done?100:pct}%;background:${done?'var(--green)':'var(--cyan)'}"></div></div><div style="font-size:10px;color:var(--muted)">${Math.min(current,q.target).toLocaleString()} / ${q.target.toLocaleString()} • +${q.xp} XP</div></div>`;
+      }).join('');
+      return `<div class="contract-card ${stageDone?'done':''}" style="opacity:${si>activeStage?'.5':'1'}"><div style="display:flex;justify-content:space-between;align-items:center"><strong>STAGE ${si+1} / 4</strong><span style="font-weight:900;color:${stageDone?'var(--green)':stageActive?'var(--amber)':'var(--muted)'}">${stageDone?'✓ COMPLETE':stageActive?'ACTIVE':'LOCKED'}</span></div>${stageActive?'<div class="sub-val">Complete all four quests to unlock the next stage.</div>':''}<div style="display:grid;gap:6px">${rows}</div><div class="sub-val" style="text-align:right">Stage reward: +${quests.reduce((sum,q)=>sum+q.xp,0).toLocaleString()} XP</div></div>`;
+    }).join('') : `<div class="contract-card"><strong>FOUR-STAGE SPONSOR CAMPAIGN</strong><div class="sub-val">Each stage contains four quests. Every quest in a stage must be completed before the next stage unlocks.</div></div>`;
+    $('gameContractsList').innerHTML = teamHtml + stageHtml;
+  } else {
+    $('gameContractsList').innerHTML = '<div class="contract-card">No sponsor contracts available for this game.</div>';
+  }
+  renderGlobalAchievements();
+  renderWeeklyChallenges();
+}
+
+// --- SCREEN 4: WORKOUT ---
+function renderWorkoutScreen() {
+  const rot = state.lastXcRotation || getXcRotationForMatch(state.matches.length + 1);
+  $('xcFocusBadge').textContent = rot.type;
+  $('xcFocusTitle').textContent = rot.title;
+  $('xcFocusDesc').textContent = rot.desc;
+
+  let repsLeftTotal = 0;
+  const activeBonusIds = Object.keys(rot.bonuses || {});
+
+  $('exerciseGrid').innerHTML = EXERCISES.map(ex => {
+    const earned = state.workout.earned[ex.id] || 0;
+    const comp = state.workout.completed[ex.id] || 0;
+    const rem = Math.max(0, earned - comp);
+    if (ex.id !== 'plank') repsLeftTotal += rem;
+
+    const isHighlighted = activeBonusIds.includes(ex.id);
+    const remDisplay = rem === 0
+      ? 'CLEAR'
+      : (ex.id === 'plank' ? formatTime(rem) : `${rem} ${ex.unit}`);
+    const doneDisplay = ex.id === 'plank' ? formatTime(comp) : `${comp} ${ex.unit}`;
+
+    return `
+      <div class="ex-card ${isHighlighted ? 'xc-highlight' : ''}">
+        <div class="ex-top">
+          <span class="ex-name">${ex.name} ${isHighlighted ? '<span style="color:var(--cyan);font-size:10px">[XC]</span>' : ''}</span>
+          <span class="ex-debt ${rem === 0 ? 'clear' : ''}">${remDisplay}</span>
+        </div>
+        <div class="sub-val">Done: ${doneDisplay} / Total: ${ex.id === 'plank' ? formatTime(earned) : earned}</div>
+        <div class="ex-controls">
+          <input type="number" min="1" value="${ex.id === 'plank' ? Math.min(30, rem || 30) : Math.min(10, rem || 10)}" id="logIn_${ex.id}">
+          <button onclick="logExerciseReps('${ex.id}')">Log</button>
+          <button class="ghost" onclick="clearExerciseDebt('${ex.id}')" ${rem === 0 ? 'disabled' : ''}>Done All</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const plankLeft = Math.max(0, (state.workout.earned.plank || 0) - (state.workout.completed.plank || 0));
+  $('ledgerTotals').textContent = `Reps Left: ${repsLeftTotal} | Plank Left: ${formatTime(plankLeft)}`;
+  const entries = (state.workout.currentSessionEntries || []).slice().reverse();
+  $('completionLogCount').textContent = `${entries.length} LOGS`;
+  const recentHtml = entries.map(entry => {
+    const ex = EXERCISES.find(e => e.id === entry.exId);
+    const when = new Date(entry.timestamp || Date.now()).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+    return `<div class="completion-entry"><span>${ex?.name || entry.exId}<br><small>${when}</small></span><strong style="color:var(--green)">+${Number(entry.amount)||0} ${entry.exId==='plank'?'sec':'reps'}</strong></div>`;
+  }).join('');
+  $('completionLogList').innerHTML = recentHtml || '';
+  updateTimerUI();
+}
+
+window.logExerciseReps = function(exId) {
+  const inp = $(`logIn_${exId}`);
+  const val = Math.max(0, Math.floor(Number(inp?.value) || 0));
+  if (!val) return;
+  recordExerciseCompletion(exId, val);
+  const weeklyXp = evaluateAndAwardWeeklyChallenges();
+  saveState();
+  renderWorkoutScreen();
+  const label = EXERCISES.find(e => e.id === exId)?.name || exId;
+  if (weeklyXp) showToast(`Weekly quest completed • +${weeklyXp} XP`);
+};
+
+window.clearExerciseDebt = function(exId) {
+  const earned = state.workout.earned[exId] || 0;
+  const comp = state.workout.completed[exId] || 0;
+  const diff = earned - comp;
+  if (diff > 0) {
+    recordExerciseCompletion(exId, diff);
+    const weeklyXp = evaluateAndAwardWeeklyChallenges();
+    saveState();
+    renderWorkoutScreen();
+    showToast(`Exercise completed!${weeklyXp ? ` • +${weeklyXp} weekly XP` : ''}`);
+  }
+};
+
+function getElapsedWorkoutSeconds() {
+  const w = state.workout;
+  if (!w.active) return 0;
+  let elapsed = w.elapsedBeforePause || 0;
+  if (!w.paused && w.startTimestamp) {
+    elapsed += Math.floor((Date.now() - w.startTimestamp) / 1000);
+  }
+  return elapsed;
+}
+
+function updateTimerUI() {
+  const w = state.workout;
+  $('timerDisplay').textContent = formatTime(getElapsedWorkoutSeconds());
+  $('timerBadge').textContent = !w.active ? 'READY' : (w.paused ? 'PAUSED' : 'RUNNING');
+  $('btnPauseResume').disabled = !w.active;
+  $('btnFinishWorkout').disabled = !w.active;
+  $('btnPauseResume').textContent = w.paused ? 'Resume' : 'Pause';
+  if ($('workoutGameRatio')) updateGameTimerUI();
+}
+
+function togglePauseWorkout() {
+  const w = state.workout;
+  if (!w.active) return;
+  if (!w.paused) {
+    w.elapsedBeforePause = getElapsedWorkoutSeconds();
+    w.startTimestamp = null;
+    w.paused = true;
+  } else {
+    w.startTimestamp = Date.now();
+    w.paused = false;
+  }
+  saveState();
+  updateTimerUI();
+}
+
+function finishWorkout() {
+  const w = state.workout;
+  if (!w.active) return;
+  const sessionSec = getElapsedWorkoutSeconds();
+  w.totalSeconds += sessionSec;
+  w.currentSessionEntries = [];
+  if (!Array.isArray(w.sessionLogs)) w.sessionLogs = [];
+  w.sessionLogs.push({ seconds: sessionSec, timestamp: new Date().toISOString() });
+  w.active = false;
+  w.paused = false;
+  w.elapsedBeforePause = 0;
+  w.startTimestamp = null;
+  const weeklyXp = evaluateAndAwardWeeklyChallenges();
+  saveState();
+  updateTimerUI();
+  showToast(`Workout saved (+${formatTime(sessionSec)})${weeklyXp ? ` • +${weeklyXp} weekly XP` : ''}`);
+}
+
+// --- GAME SESSION TIMER & WORKOUT-TO-GAMING RATIO ---
+function getElapsedGameSeconds() {
+  const t = state.gameTimer || (state.gameTimer = createFreshState().gameTimer);
+  if (!t.active) return 0;
+  let elapsed = t.elapsedBeforePause || 0;
+  if (!t.paused && t.startTimestamp) elapsed += Math.floor((Date.now() - t.startTimestamp) / 1000);
+  return elapsed;
+}
+
+function getTrackedWorkoutSeconds() {
+  return (state.workout.totalSeconds || 0) + (state.workout.active ? getElapsedWorkoutSeconds() : 0);
+}
+
+function updateGameTimerUI() {
+  const t = state.gameTimer || (state.gameTimer = createFreshState().gameTimer);
+  const elapsed = getElapsedGameSeconds();
+  const workoutTotal = getTrackedWorkoutSeconds();
+  const historicalSeconds = getHistoricalGameSeconds();
+  const gameTotal = (t.totalSeconds || 0) + historicalSeconds + elapsed;
+  const activeWorkout = state.workout.active ? getElapsedWorkoutSeconds() : 0;
+  $('gameTimerDisplay').textContent = formatTime(elapsed);
+  $('gameTimerStatus').textContent = `${!t.active ? 'READY' : (t.paused ? 'PAUSED' : 'RUNNING')} • TOTAL PLAY TIME ${formatTime(gameTotal)} (${formatTime(historicalSeconds)} historical est.)`;
+  $('btnStartGameTimer').disabled = !!t.active;
+  $('btnPauseGameTimer').disabled = !t.active;
+  $('btnPauseGameTimer').textContent = t.paused ? 'Resume' : 'Pause';
+  $('btnFinishGameTimer').disabled = !t.active;
+  $('recordTimeTotals').textContent = `${formatTime(workoutTotal)} / ${formatTime(gameTotal)}`;
+  if (gameTotal > 0) {
+    const ratio = workoutTotal / gameTotal;
+    const gamePerWorkout = workoutTotal > 0 ? (gameTotal / workoutTotal) : Infinity;
+    $('workoutGameRatio').textContent = workoutTotal > 0 ? `1 : ${gamePerWorkout.toFixed(1)}` : '0 : 1';
+    $('workoutGameRatioNote').textContent = workoutTotal > 0
+      ? `${Math.round(ratio * 100)} min workout per 100 min gaming`
+      : 'No workout time recorded yet';
+  } else {
+    $('workoutGameRatio').textContent = '—';
+    $('workoutGameRatioNote').textContent = 'Start tracking both to build your ratio';
+  }
+}
+
+function startGameTimer() {
+  const t = state.gameTimer;
+  if (t.active) return;
+  t.active = true;
+  t.paused = false;
+  t.elapsedBeforePause = 0;
+  t.startTimestamp = Date.now();
+  saveState();
+  updateGameTimerUI();
+  showToast('Game timer started');
+}
+
+function togglePauseGameTimer() {
+  const t = state.gameTimer;
+  if (!t.active) return;
+  if (!t.paused) {
+    t.elapsedBeforePause = getElapsedGameSeconds();
+    t.startTimestamp = null;
+    t.paused = true;
+  } else {
+    t.startTimestamp = Date.now();
+    t.paused = false;
+  }
+  saveState();
+  updateGameTimerUI();
+}
+
+function finishGameTimer() {
+  const t = state.gameTimer;
+  if (!t.active) return;
+  const sessionSeconds = getElapsedGameSeconds();
+  t.totalSeconds = (t.totalSeconds || 0) + sessionSeconds;
+  t.active = false;
+  t.paused = false;
+  t.elapsedBeforePause = 0;
+  t.startTimestamp = null;
+  saveState();
+  updateGameTimerUI();
+  showToast(`Game session saved (${formatTime(sessionSeconds)})`);
+}
+
+function celebrateRankUp(oldCareer, newCareer, oldGame, newGame) {
+  const careerUp = oldCareer.label !== newCareer.label;
+  const gameUp = oldGame.label !== newGame.label;
+  const titles = [];
+  if (careerUp) titles.push(`GLOBAL: ${newCareer.label}`);
+  if (gameUp) titles.push(`${getActiveGame().name}: ${newGame.label}`);
+  $('rankUpNewTitle').textContent = titles.join(' + ');
+  $('rankUpSubtitle').textContent = careerUp && gameUp ? 'You ranked up in your global career and your game.' : (careerUp ? 'Your global career just reached a new tier.' : 'Your game rank just reached a new tier.');
+  $('rankUpDetails').innerHTML = `${careerUp ? `<div class="completion-entry"><span>Previous Global Rank</span><strong>${oldCareer.label}</strong></div><div class="completion-entry"><span>New Global Rank</span><strong style="color:#ffd166">${newCareer.label}</strong></div>` : ''}${gameUp ? `<div class="completion-entry"><span>Previous Game Rank</span><strong>${oldGame.label}</strong></div><div class="completion-entry"><span>New Game Rank</span><strong style="color:var(--green)">${newGame.label}</strong></div>` : ''}`;
+  const field = $('rankFireworks');
+  field.innerHTML = Array.from({length:34}, (_,i) => `<span class="firework" style="--x:${(i*37)%96}%;--y:${10+(i*23)%70}%;--hue:${(i*47)%360};--delay:${(i%9)*0.13}s"></span>`).join('');
+  $('rankUpModal').classList.add('open');
+}
+
+function renderWorkoutDebtModal() {
+  const rows = EXERCISES.map(ex => {
+    const earned = Number(state.workout.earned[ex.id]) || 0;
+    const completed = Number(state.workout.completed[ex.id]) || 0;
+    const remaining = Math.max(0, earned-completed);
+    return { ...ex, remaining };
+  }).filter(ex => ex.remaining > 0);
+  $('workoutDebtDetails').innerHTML = rows.length ? rows.map(ex => `<div class="completion-entry"><span>${ex.name}</span><strong style="color:var(--accent)">${ex.id==='plank'?formatTime(ex.remaining):`${ex.remaining} ${ex.unit}`}</strong></div>`).join('') : '<div class="contract-card done"><strong>NO OUTSTANDING WORKOUT DEBT</strong><div class="sub-val">Everything is currently cleared.</div></div>';
+  $('workoutDebtModal').classList.add('open');
+}
+
+// --- SCREEN 5: HISTORY ---
+let historyFilterMode = 'games';
+
+function switchHistoryTab(tabName) {
+  historyFilterMode = tabName;
+  document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.htab === tabName);
+  });
+  const showTable = tabName === 'games' || tabName === 'allgames';
+  $('htab-games').style.display = showTable ? 'flex' : 'none';
+  $('htab-workouts').style.display = tabName === 'workouts' ? 'flex' : 'none';
+  if (showTable) renderMatchesTable();
+  if (tabName === 'workouts') renderWorkoutWidgets();
+}
+
+function renderMatchesTable() {
+  const gameCfg = getActiveGame();
+  $('histGameFilterName').textContent = gameCfg.name;
+  const list = historyFilterMode === 'allgames' ? state.matches : getGameMatches(gameCfg.id);
+
+  if (!list.length) {
+    $('historyBody').innerHTML = `<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px">No matches recorded yet for this view.</td></tr>`;
+    return;
+  }
+
+  $('historyBody').innerHTML = list.slice().reverse().map(m => {
+    const resClass = m.result === 'win' ? 'tag-win' : (m.result === 'loss' ? 'tag-loss' : 'tag-draw');
+    const resText = m.result.toUpperCase();
+    const rankLabel = m.teamRank === 1 ? '1st' : m.teamRank === 2 ? '2nd' : m.teamRank === 3 ? '3rd' : '4th+';
+    const coreText = m.coreSummary || `${m.kills} / ${m.assists} / ${m.deaths}`;
+    const cleanStatSummary = (m.statSummary || 'None').replace(/Combat Score:/g, 'Damage:');
+    return `
+      <tr>
+        <td><strong>#${m.num}</strong></td>
+        <td><strong>${m.gameName || 'THE FINALS'}</strong></td>
+        <td>${m.modeName}</td>
+        <td class="${resClass}">${resText}</td>
+        <td>${rankLabel}</td>
+        <td>${coreText}</td>
+        <td>${cleanStatSummary}</td>
+        <td>${m.minRespawn ?? 0}s - ${m.maxRespawn ?? 0}s</td>
+        <td style="color:var(--green);font-weight:800">+${(m.xp || 0).toLocaleString()} XP</td>
+        <td title="${m.durationSource || 'No time entered'}" style="font-weight:800;font-variant-numeric:tabular-nums">${Number(m.durationSeconds) > 0 ? formatTime(m.durationSeconds) : (m.estimatedDurationSeconds ? formatTime(m.estimatedDurationSeconds) : '—')}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function renderHistoryScreen() {
+  renderMatchesTable();
+  renderWorkoutWidgets();
+}
+
+function getLast3MonthsMeta() {
+  const now = new Date();
+  const colors = ['#38bdf8', '#ffb84d', '#ff2e38'];
+  const months = [];
+  for (let offset = 2; offset >= 0; offset--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - offset, 1);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    const shortMonth = d.toLocaleString('default', { month: 'short' });
+    const fullLabel = d.toLocaleString('default', { month: 'short', year: 'numeric' });
+    months.push({ key, shortMonth, fullLabel, color: colors[2 - offset] });
+  }
+  return months;
+}
+
+function renderWorkoutWidgets() {
+  const months = getLast3MonthsMeta();
+  $('chartLegend').innerHTML = months.map(m =>
+    `<span><i class="legend-dot" style="background:${m.color}"></i>${m.fullLabel}</span>`
+  ).join('');
+
+  $('workoutWidgetsGrid').innerHTML = EXERCISES.map(ex => {
+    const vals = months.map(m => (state.workout.monthlyLogs[m.key] && state.workout.monthlyLogs[m.key][ex.id]) || 0);
+    const maxVal = Math.max(10, ...vals);
+    const total3Mo = vals.reduce((a, b) => a + b, 0);
+
+    const barsHtml = months.map((m, i) => {
+      const v = vals[i];
+      const pct = v > 0 ? Math.max(12, Math.round((v / maxVal) * 100)) : 4;
+      return `
+        <div class="w-bar-col">
+          <div class="w-bar-num">${v}</div>
+          <div class="w-bar-track">
+            <div class="w-bar-fill" style="height:${pct}%;background:${m.color};opacity:${v > 0 ? 1 : 0.2}"></div>
+          </div>
+          <div class="w-bar-month">${m.shortMonth}</div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="ex-widget">
+        <div class="widget-header">
+          <span class="widget-title">${ex.name}</span>
+          <span class="widget-total">3-Mo Total: ${total3Mo} ${ex.unit}</span>
+        </div>
+        <div class="widget-bars">${barsHtml}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+// --- CONFIG MODAL & BACKUPS ---
+const RULE_LABELS = {
+  globalXpMultiplier: 'Global Career XP Multiplier (e.g. 1.0)',
+  xpDowntimePer10s: 'XP per 10s Est. Downtime',
+  repsPerDowntime10s: 'Bonus Reps per 10s Downtime',
+  xcBaseReps: 'XC Rotation Base Reps'
+};
+
+function openRulesModal() {
+  $('rulesEditorBody').innerHTML = Object.entries(RULE_LABELS).map(([key, label]) => `
+    <div class="field">
+      <label>${label}</label>
+      <input type="number" min="0" step="0.1" data-rule-key="${key}" value="${state.rules[key]}">
+    </div>
+  `).join('');
+  $('rulesModal').classList.add('open');
+}
+
+function saveRulesModal() {
+  document.querySelectorAll('[data-rule-key]').forEach(inp => {
+    state.rules[inp.dataset.ruleKey] = Math.max(0, Number(inp.value) || 0);
+  });
+  saveState();
+  $('rulesModal').classList.remove('open');
+  updateLivePreview();
+  showToast('Rules updated & saved');
+}
+
+// --- RANK & TIER PROGRESSION INSPECTOR MODAL ---
+let activeRankModalMode = 'career';
+
+window.openRankModal = function(mode) {
+  activeRankModalMode = mode === 'game' ? 'game' : 'career';
+  renderRankModal();
+  $('rankModal').classList.add('open');
+};
+
+window.switchRankModalTab = function(mode) {
+  activeRankModalMode = mode;
+  renderRankModal();
+};
+
+function renderRankModal() {
+  const gameCfg = getActiveGame();
+  $('rankTabGame').textContent = `${gameCfg.name} Rank`;
+  $('rankTabCareer').classList.toggle('active', activeRankModalMode === 'career');
+  $('rankTabGame').classList.toggle('active', activeRankModalMode === 'game');
+
+  const isCareer = activeRankModalMode === 'career';
+  const xp = isCareer ? getTotalCareerXp() : getGameTotalXp(gameCfg.id);
+  const info = isCareer ? getCareerRankInfo(xp) : getGameRankInfo(gameCfg.id, xp);
+  const divisions = isCareer ? GLOBAL_CAREER_DIVISIONS : (GAME_RANK_DIVISIONS[gameCfg.id] || GLOBAL_CAREER_DIVISIONS);
+  const tiers = isCareer ? GLOBAL_CAREER_TIERS : (GAME_TIERS_MAP[gameCfg.id] || GLOBAL_CAREER_TIERS);
+
+  const relevantMatches = isCareer ? state.matches : getGameMatches(gameCfg.id);
+  const avgXpPerMatch = relevantMatches.length > 0
+    ? Math.round(relevantMatches.reduce((acc, m) => acc + (m.xp || 0), 0) / relevantMatches.length)
+    : 250;
+  const estMatchesToNext = info.isMax ? 0 : Math.max(1, Math.ceil(info.xpRemaining / Math.max(1, avgXpPerMatch)));
+
+  let xpBreakdownHtml = '';
+  if (isCareer) {
+    const matchXp = state.matches.reduce((acc, m) => acc + (m.xp || 0), 0);
+    const contractXp = Object.values(state.claimedContracts).reduce((acc, c) => acc + (c.xp || 0), 0);
+    const achs = getAllCareerAchievements();
+    syncAchievementUnlocks(achs);
+    const achXp = achs.reduce((acc, a) => acc + (state.achievementUnlocks[a.id] ? a.xp : 0), 0);
+    xpBreakdownHtml = `Match XP: <strong>${matchXp.toLocaleString()}</strong> • Contracts: <strong>${contractXp.toLocaleString()}</strong> • Achievements: <strong>${achXp.toLocaleString()}</strong>`;
+  } else {
+    const gMatches = getGameMatches(gameCfg.id);
+    const matchXp = gMatches.reduce((acc, m) => acc + (m.xp || 0), 0);
+    let contractXp = 0;
+    gameCfg.contracts.forEach(c => {
+      if (state.claimedContracts[c.id]) contractXp += (state.claimedContracts[c.id].xp || c.xpReward || 0);
+    });
+    xpBreakdownHtml = `${gameCfg.name} Match XP: <strong>${matchXp.toLocaleString()}</strong> • Sponsor Contracts: <strong>${contractXp.toLocaleString()}</strong>`;
+  }
+
+  $('rankModalShowcase').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+      <div>
+        <span class="rank-circuit-pill" style="color:${info.color}">${info.circuit}</span>
+        <div style="font-size:28px;font-weight:900;letter-spacing:-0.5px;line-height:1.1;color:${info.color}">${info.label}</div>
+        <div class="sub-val" style="margin-top:4px;max-width:580px;color:var(--text)">${info.lore}</div>
+      </div>
+      <div style="text-align:right;background:#0e1015;border:1px solid var(--border);border-radius:9px;padding:9px 13px">
+        <div class="kicker">LADDER STANDING</div>
+        <div style="font-size:18px;font-weight:900;color:var(--text)">TIER ${info.idx + 1} <span style="font-size:12px;color:var(--muted)">/ ${info.totalTiers}</span></div>
+        <div class="sub-val" style="color:var(--green);font-weight:800">${xp.toLocaleString()} Total XP</div>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--muted);padding-top:6px;border-top:1px solid rgba(255,255,255,0.07)">
+      ${xpBreakdownHtml}
+    </div>
+  `;
+
+  const divStartXp = tiers[info.divIndex * 5].minXp;
+  const divEndXp = tiers[info.divIndex * 5 + 4].maxXp;
+  const divSpanXp = divEndXp - divStartXp;
+  const divIntoXp = Math.max(0, Math.min(divSpanXp, xp - divStartXp));
+  const divPct = Math.min(100, Math.round((divIntoXp / divSpanXp) * 100));
+
+  $('rankModalBars').innerHTML = `
+    <div class="rank-stat-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="kicker">CURRENT TIER PROGRESS</span>
+        <span style="font-size:11px;font-weight:900;color:${info.color}">${info.pct}%</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-top:4px">
+        ${info.isMax ? 'MAX TIER COMPLETE' : `${info.xpIntoTier.toLocaleString()} / ${info.stepXp.toLocaleString()} XP`}
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${info.pct}%;background:${info.color}"></div></div>
+      <div class="sub-val">
+        ${info.isMax ? 'All 40 tiers conquered!' : `${info.xpRemaining.toLocaleString()} XP to <strong>${info.nextLabel}</strong> (~${estMatchesToNext} matches)`}
+      </div>
+    </div>
+
+    <div class="rank-stat-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="kicker">DIVISION MASTERY (${info.divName})</span>
+        <span style="font-size:11px;font-weight:900;color:var(--cyan)">${divPct}%</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-top:4px">
+        Sub-Tier ${info.subTier} of 5
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${divPct}%;background:var(--cyan)"></div></div>
+      <div class="sub-val">${divIntoXp.toLocaleString()} / ${divSpanXp.toLocaleString()} Division XP</div>
+    </div>
+
+    <div class="rank-stat-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="kicker">MASTER LADDER (ALL 40 TIERS)</span>
+        <span style="font-size:11px;font-weight:900;color:var(--green)">${info.masterPct}%</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-top:4px">
+        ${xp.toLocaleString()} / ${info.totalLadderXp.toLocaleString()} XP
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${info.masterPct}%;background:var(--green)"></div></div>
+      <div class="sub-val">${Math.max(0, info.totalLadderXp - xp).toLocaleString()} XP remaining to ${tiers[tiers.length - 1].label}</div>
+    </div>
+  `;
+
+  const unlockedTiersCount = tiers.filter(t => xp >= t.maxXp).length;
+  $('rankModalLadderMeta').textContent = `${unlockedTiersCount} / ${tiers.length} Tiers Completed • Current: Tier ${info.idx + 1}`;
+
+  $('rankModalRoadmap').innerHTML = divisions.map((div, dIdx) => {
+    const divTiers = tiers.slice(dIdx * 5, dIdx * 5 + 5);
+    const dMin = divTiers[0].minXp;
+    const dMax = divTiers[4].maxXp;
+    const isCurrentDiv = info.divIndex === dIdx;
+    const isUnlockedDiv = xp >= dMax;
+    const dProgPct = xp >= dMax ? 100 : (xp <= dMin ? 0 : Math.round(((xp - dMin) / (dMax - dMin)) * 100));
+
+    const statusBadge = isCurrentDiv
+      ? `<span class="badge accent" style="border-color:${div.color};color:${div.color}">ACTIVE</span>`
+      : (isUnlockedDiv
+          ? `<span class="badge" style="border-color:var(--green);color:var(--green)">✓ CLEARED</span>`
+          : `<span class="badge">LOCKED</span>`);
+
+    const subPills = divTiers.map(t => {
+      const tDone = xp >= t.maxXp;
+      const tActive = !tDone && xp >= t.minXp && xp < t.maxXp;
+      const cls = tDone ? 'done' : (tActive ? 'active' : '');
+      return `<div class="tier-mini-pill ${cls}" title="${t.label}: ${t.minXp.toLocaleString()} - ${t.maxXp.toLocaleString()} XP">T${t.subTier}</div>`;
+    }).join('');
+
+    return `
+      <div class="div-card ${isCurrentDiv ? 'current' : (isUnlockedDiv ? 'unlocked' : '')}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <div>
+            <div style="font-size:12px;font-weight:900;color:${div.color}">${dIdx + 1}. ${div.name}</div>
+            <div class="sub-val" style="font-size:10px">${dMin.toLocaleString()} – ${dMax.toLocaleString()} XP (${divTiers[0].stepXp.toLocaleString()} XP / tier)</div>
+          </div>
+          ${statusBadge}
+        </div>
+        <div class="bar-bg" style="height:6px;margin:2px 0"><div class="bar-fill" style="width:${dProgPct}%;background:${isUnlockedDiv ? 'var(--green)' : div.color}"></div></div>
+        <div class="tier-pills-row">${subPills}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ============================================================================
+// 6. EVENT BINDINGS & INIT
+// ============================================================================
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchScreen(btn.dataset.screen));
+});
+
+document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchHistoryTab(btn.dataset.htab));
+});
+
+$('btnStartRecording').addEventListener('click', () => switchScreen('record'));
+$('btnNextMatch').addEventListener('click', () => switchScreen('record'));
+$('btnSubmitMatch').addEventListener('click', submitMatch);
+$('btnClearRecord').addEventListener('click', clearRecordForm);
+$('btnPauseResume').addEventListener('click', togglePauseWorkout);
+$('btnFinishWorkout').addEventListener('click', finishWorkout);
+$('btnStartGameTimer').addEventListener('click', startGameTimer);
+$('btnPauseGameTimer').addEventListener('click', togglePauseGameTimer);
+$('btnFinishGameTimer').addEventListener('click', finishGameTimer);
+$('btnShowWorkoutDebt').addEventListener('click', renderWorkoutDebtModal);
+$('btnCloseWorkoutDebt').addEventListener('click', () => $('workoutDebtModal').classList.remove('open'));
+$('workoutDebtModal').addEventListener('click', e => { if (e.target === $('workoutDebtModal')) $('workoutDebtModal').classList.remove('open'); });
+$('btnCloseRankUp').addEventListener('click', () => $('rankUpModal').classList.remove('open'));
+$('rankUpModal').addEventListener('click', e => { if (e.target === $('rankUpModal')) $('rankUpModal').classList.remove('open'); });
+
+['recResult', 'recTeamRank'].forEach(id => {
+  $(id).addEventListener('change', updateLivePreview);
+});
+
+$('btnRules').addEventListener('click', openRulesModal);
+$('btnCloseRules').addEventListener('click', () => $('rulesModal').classList.remove('open'));
+$('headerRankBadge').addEventListener('click', () => openRankModal('career'));
+$('btnConfirmSponsorSign').addEventListener('click', () => { if (pendingSponsorTeam) signSponsorTeam(pendingSponsorTeam); });
+$('btnCloseRankModal').addEventListener('click', () => $('rankModal').classList.remove('open'));
+$('rankModal').addEventListener('click', e => {
+  if (e.target === $('rankModal')) $('rankModal').classList.remove('open');
+});
+$('btnCancelFreePass').addEventListener('click', () => $('freePassConfirmModal').classList.remove('open'));
+$('btnConfirmFreePass').addEventListener('click', confirmActivateFreePass);
+$('freePassConfirmModal').addEventListener('click', e => {
+  if (e.target === $('freePassConfirmModal')) $('freePassConfirmModal').classList.remove('open');
+});
+$('btnSaveRules').addEventListener('click', saveRulesModal);
+$('btnRestoreRules').addEventListener('click', () => {
+  state.rules = { ...DEFAULT_RULES };
+  saveState();
+  openRulesModal();
+  showToast('Default rules restored');
+});
+
+$('btnExport').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `operator-hub-career-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+$('btnImport').addEventListener('click', () => $('importFile').click());
+$('importFile').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const imported = JSON.parse(ev.target.result);
+      if (!imported || !Array.isArray(imported.matches)) throw new Error('Invalid backup');
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(imported));
+      state = loadState();
+      saveState();
+      switchScreen('launcher');
+      showToast('Backup imported & migrated successfully!');
+    } catch (err) {
+      showToast('Error: Invalid JSON backup file.');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+let resetConfirmPending = false;
+let resetConfirmTimer = null;
+$('btnReset').addEventListener('click', () => {
+  const btn = $('btnReset');
+  if (!resetConfirmPending) {
+    resetConfirmPending = true;
+    btn.textContent = 'Confirm Reset?';
+    btn.style.borderColor = 'var(--accent)';
+    showToast('Click "Confirm Reset?" again within 4s to wipe all data.');
+    clearTimeout(resetConfirmTimer);
+    resetConfirmTimer = setTimeout(() => {
+      resetConfirmPending = false;
+      btn.textContent = 'Reset';
+      btn.style.borderColor = '';
+    }, 4000);
+    return;
+  }
+  clearTimeout(resetConfirmTimer);
+  resetConfirmPending = false;
+  btn.textContent = 'Reset';
+  btn.style.borderColor = '';
+  state = createFreshState();
+  saveState();
+  switchScreen('launcher');
+  showToast('System reset to fresh state');
+});
+
+setInterval(updateTimerUI, 500);
+initModeSelect();
+syncGameNavigation();
+try { updateGlobalHeader(); } catch (err) { console.error('Initial header refresh failed:', err); }
+renderLauncherScreen();
+
+</script>
+<script>
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline support unavailable:', err)));
+}
+</script>
+</body>
+</html>
